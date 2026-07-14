@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin — Bali Archief{% endblock %}
+{% block extra_css %}
+.stat-card{background:#fff;border:1.5px solid #c8c9e8;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:3px;}
+.badge-pending {background:#FEF3C7;color:#92400E;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;}
+.badge-verified{background:#D1FAE5;color:#065F46;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;}
+.badge-rejected{background:#FEE2E2;color:#991B1B;font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:20px;}
+.row-link:hover{background:#f0f4ff;}
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen bg-parchment">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div>
+        <h1 class="font-display text-2xl font-bold text-ink">Dashboard Admin</h1>
+        <p class="text-sm text-muted mt-0.5">Selamat datang, <strong>{{ current_user.username }}</strong></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="{{ url_for('admin_change_password') }}"
+           class="text-sm text-blue border border-blue rounded-lg px-3 py-1.5 hover:bg-blue hover:text-white transition-colors">
+          Ganti Password
+        </a>
+        <a href="{{ url_for('admin_logout') }}"
+           class="text-sm text-white bg-rust rounded-lg px-3 py-1.5 hover:opacity-90 transition-opacity">
+          Keluar
+        </a>
+      </div>
+    </div>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+      <div class="mb-4 px-4 py-2.5 rounded-lg text-sm
+        {% if cat == 'error' %}bg-red-50 text-red-700 border border-red-200
+        {% elif cat == 'success' %}bg-green-50 text-green-700 border border-green-200
+        {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+        {{ msg }}
+      </div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- Stat cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+      <div class="stat-card">
+        <div class="text-2xl font-display font-bold text-blue">{{ counts.total }}</div>
+        <div class="text-xs text-muted font-semibold uppercase tracking-widest">Total Usulan</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-2xl font-display font-bold text-amber-600">{{ counts.pending }}</div>
+        <div class="text-xs text-muted font-semibold uppercase tracking-widest">Menunggu</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-2xl font-display font-bold text-green-700">{{ counts.verified }}</div>
+        <div class="text-xs text-muted font-semibold uppercase tracking-widest">Terverifikasi</div>
+      </div>
+      <div class="stat-card">
+        <div class="text-2xl font-display font-bold text-red-700">{{ counts.rejected }}</div>
+        <div class="text-xs text-muted font-semibold uppercase tracking-widest">Ditolak</div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="flex gap-2 mb-4 flex-wrap">
+      {% for label, val in [('Semua',''),('Menunggu','pending'),('Terverifikasi','verified'),('Ditolak','rejected')] %}
+      <a href="{{ url_for('admin_dashboard', status=val) }}"
+         class="text-sm px-3 py-1.5 rounded-lg border transition-colors
+                {% if status_filter == val %}bg-blue text-white border-blue
+                {% else %}bg-cream text-muted border-border hover:border-blue{% endif %}">
+        {{ label }}
+      </a>
+      {% endfor %}
+    </div>
+
+    <!-- Table -->
+    {% if not submissions %}
+    <div class="text-center py-16 text-muted bg-cream border border-border rounded-xl">
+      <div class="text-4xl mb-3">📭</div>
+      <p>Tidak ada usulan{% if status_filter %} dengan status "{{ status_filter }}"{% endif %}.</p>
+    </div>
+    {% else %}
+    <div class="bg-cream border border-border rounded-xl overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-parchment text-muted text-[.68rem] uppercase tracking-widest">
+          <tr>
+            <th class="text-left px-4 py-2.5">Nama Peninggalan</th>
+            <th class="text-left px-4 py-2.5 hidden md:table-cell">Pelapor</th>
+            <th class="text-left px-4 py-2.5 hidden sm:table-cell">Tanggal</th>
+            <th class="text-center px-4 py-2.5">Status</th>
+            <th class="text-center px-4 py-2.5">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in submissions %}
+          <tr class="row-link border-t border-border/40 transition-colors">
+            <td class="px-4 py-3">
+              <div class="font-medium text-ink">{{ s.nama }}</div>
+              <div class="text-xs text-muted">{{ s.kabupaten or '—' }}</div>
+            </td>
+            <td class="px-4 py-3 hidden md:table-cell text-muted">
+              {{ s.pelapor_nama or '—' }}
+            </td>
+            <td class="px-4 py-3 hidden sm:table-cell text-muted text-xs">
+              {{ s.timestamp[:10] if s.timestamp else '—' }}
+            </td>
+            <td class="px-4 py-3 text-center">
+              <span class="badge-{{ s.status or 'pending' }}">
+                {{ s.status|upper if s.status else 'PENDING' }}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <a href="{{ url_for('admin_usulan_detail', sub_id=s.id) }}"
+                   class="text-blue text-xs px-2 py-1 rounded border border-blue hover:bg-blue hover:text-white transition-colors">
+                  Detail
+                </a>
+                <form method="POST" action="{{ url_for('admin_delete', sub_id=s.id) }}"
+                      onsubmit="return confirm('Hapus usulan ini?')" style="display:inline">
+                  <button type="submit"
+                          class="text-red-600 text-xs px-2 py-1 rounded border border-red-300 hover:bg-red-600 hover:text-white transition-colors">
+                    Hapus
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    <!-- Kelola Ontologi shortcut -->
+    <div class="mt-10 bg-cream border border-border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue/10 flex items-center justify-center shrink-0">
+          <i data-lucide="database" class="w-5 h-5 text-blue"></i>
+        </div>
+        <div>
+          <div class="font-semibold text-ink text-sm">Kelola Ontologi</div>
+          <div class="text-xs text-muted mt-0.5">
+            Tambah, edit, atau hapus individu peninggalan langsung di file OWL
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <a href="{{ url_for('admin_ontologi') }}"
+           class="text-sm px-4 py-2 rounded-lg bg-blue text-white font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="list" class="w-4 h-4"></i> Buka Kelola Ontologi
+        </a>
+        <a href="{{ url_for('admin_ontologi_tambah') }}"
+           class="text-sm px-4 py-2 rounded-lg border border-blue text-blue font-semibold hover:bg-blue hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i> Tambah Ontologi Baru
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

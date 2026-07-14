@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+{% block title %}Usulan · Bali Archief{% endblock %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen">
+  <div class="bg-cream border-b border-border px-4 md:px-6 py-5">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-[.68rem] font-semibold uppercase tracking-[.14em] text-primary mb-1">Partisipasi Publik</p>
+      <h1 class="font-display text-[1.8rem] font-bold text-ink leading-tight">Usulkan <span class="text-primary">Peninggalan</span></h1>
+      <p class="text-[.82rem] text-muted mt-1.5 leading-relaxed max-w-xl">Menemukan peninggalan sejarah masa kolonial yang belum terdokumentasi? Isi formulir berikut. Usulan akan ditinjau oleh tim dokumentasi.</p>
+    </div>
+  </div>
+  <div class="max-w-3xl mx-auto px-4 md:px-6 py-8 pb-16">
+    <form id="form" class="space-y-6" enctype="multipart/form-data" onsubmit="submit_(event)">
+
+      <!-- Identitas -->
+      <section class="bg-cream rounded-xl border border-border overflow-hidden">
+        <div class="px-5 py-3 border-b border-border bg-parchment"><span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted"><i data-lucide="file-text" class="w-3.5 h-3.5 mr-1"></i> Identitas Peninggalan</span></div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2"><label class="flab">Nama Peninggalan <span class="text-rust">*</span></label><input name="nama" id="f-nama" placeholder="Contoh: Gedong Kirtya" class="finp"/></div>
+          <div><label class="flab">Kategori</label>
+            <select name="kategori" id="f-kategori" class="finp">
+              <option value="">— Pilih —</option>
+              <option value="Tidak_Diketahui">Tidak Diketahui</option>
+              <option value="Bangunan">Bangunan</option>
+              <option value="Kawasan">Kawasan</option>
+              <option value="Situs">Situs</option>
+              <option value="Struktur">Struktur</option>
+            </select></div>
+          <div><label class="flab">Periode Kolonial</label>
+            <select name="periode" id="f-periode" class="finp">
+              <option value="">— Pilih —</option>
+              <option value="Tidak_Diketahui">Tidak Diketahui</option>
+              <option value="Kolonial_Belanda">Kolonial Belanda</option>
+              <option value="Pendudukan_Jepang">Pendudukan Jepang</option>
+            </select></div>
+          <div><label class="flab">Fungsi Lampau</label>
+            <select name="fungsi" id="f-fungsi" class="finp">
+              <option value="">— Pilih —</option>
+              <option value="Tidak_Diketahui">Tidak Diketahui</option>
+              <option value="Lainnya">Lainnya</option>
+              <optgroup label="Administrasi">
+                <option value="Kantor">Kantor</option>
+                <option value="Pengadilan">Pengadilan</option>
+                <option value="Pusat_Pemerintahan">Pusat Pemerintahan</option>
+              </optgroup>
+              <optgroup label="Budaya">
+                <option value="Tempat_Koleksi">Tempat Koleksi</option>
+              </optgroup>
+              <optgroup label="Infrastruktur">
+                <option value="Gerbang">Gerbang</option>
+                <option value="Irigasi">Irigasi</option>
+                <option value="Pemandian">Pemandian</option>
+                <option value="Sumber_Air">Sumber Air</option>
+                <option value="Transmisi_Listrik">Transmisi Listrik</option>
+                <option value="Transportasi">Transportasi</option>
+              </optgroup>
+              <optgroup label="Komersial">
+                <option value="Akomodasi">Akomodasi</option>
+                <option value="Manufaktur">Manufaktur</option>
+                <option value="Perdagangan">Perdagangan</option>
+                <option value="Tempat_Pertemuan">Tempat Pertemuan</option>
+              </optgroup>
+              <optgroup label="Pendidikan">
+                <option value="Sekolah_Dasar">Sekolah Dasar</option>
+                <option value="Sekolah_Menengah_Pertama">Sekolah Menengah Pertama</option>
+              </optgroup>
+              <optgroup label="Pertahanan">
+                <option value="Bunker">Bunker</option>
+                <option value="Peralatan_Militer">Peralatan Militer</option>
+              </optgroup>
+              <optgroup label="Rekreasi">
+                <option value="Tempat_Bersantai">Tempat Bersantai</option>
+              </optgroup>
+              <optgroup label="Residensial">
+                <option value="Hunian">Hunian</option>
+                <option value="Rumah_Dinas">Rumah Dinas</option>
+              </optgroup>
+              <optgroup label="Tempat Ibadah">
+                <option value="Tempat_Ibadah_Agama_Hindu">Tempat Ibadah Agama Hindu</option>
+                <option value="Tempat_Ibadah_Agama_Islam">Tempat Ibadah Agama Islam</option>
+                <option value="Tempat_Ibadah_Agama_Katholik">Tempat Ibadah Agama Katholik</option>
+                <option value="Tempat_Ibadah_Agama_Protestan">Tempat Ibadah Agama Protestan</option>
+                <option value="Tempat_Ibadah_Agama_Tridharma">Tempat Ibadah Agama Tridharma</option>
+              </optgroup>
+            </select></div>
+          <div><label class="flab">Fungsi Kini</label>
+            <select name="fungsiKini" id="f-fungsiKini" class="finp">
+              <option value="">— Pilih —</option>
+              <option value="Tidak_Diketahui">Tidak Diketahui</option>
+              <option value="Lainnya">Lainnya</option>
+              <optgroup label="Administrasi">
+                <option value="Kantor">Kantor</option>
+                <option value="Pengadilan">Pengadilan</option>
+                <option value="Pusat_Pemerintahan">Pusat Pemerintahan</option>
+              </optgroup>
+              <optgroup label="Budaya">
+                <option value="Tempat_Koleksi">Tempat Koleksi</option>
+              </optgroup>
+              <optgroup label="Infrastruktur">
+                <option value="Gerbang">Gerbang</option>
+                <option value="Irigasi">Irigasi</option>
+                <option value="Pemandian">Pemandian</option>
+                <option value="Sumber_Air">Sumber Air</option>
+                <option value="Transmisi_Listrik">Transmisi Listrik</option>
+                <option value="Transportasi">Transportasi</option>
+              </optgroup>
+              <optgroup label="Komersial">
+                <option value="Akomodasi">Akomodasi</option>
+                <option value="Manufaktur">Manufaktur</option>
+                <option value="Perdagangan">Perdagangan</option>
+                <option value="Tempat_Pertemuan">Tempat Pertemuan</option>
+              </optgroup>
+              <optgroup label="Pendidikan">
+                <option value="Sekolah_Dasar">Sekolah Dasar</option>
+                <option value="Sekolah_Menengah_Pertama">Sekolah Menengah Pertama</option>
+              </optgroup>
+              <optgroup label="Pertahanan">
+                <option value="Bunker">Bunker</option>
+                <option value="Peralatan_Militer">Peralatan Militer</option>
+              </optgroup>
+              <optgroup label="Rekreasi">
+                <option value="Tempat_Bersantai">Tempat Bersantai</option>
+              </optgroup>
+              <optgroup label="Residensial">
+                <option value="Hunian">Hunian</option>
+                <option value="Rumah_Dinas">Rumah Dinas</option>
+              </optgroup>
+              <optgroup label="Tempat Ibadah">
+                <option value="Tempat_Ibadah_Agama_Hindu">Tempat Ibadah Agama Hindu</option>
+                <option value="Tempat_Ibadah_Agama_Islam">Tempat Ibadah Agama Islam</option>
+                <option value="Tempat_Ibadah_Agama_Katholik">Tempat Ibadah Agama Katholik</option>
+                <option value="Tempat_Ibadah_Agama_Protestan">Tempat Ibadah Agama Protestan</option>
+                <option value="Tempat_Ibadah_Agama_Tridharma">Tempat Ibadah Agama Tridharma</option>
+              </optgroup>
+            </select></div>
+          <div><label class="flab">Kondisi</label>
+            <select name="kondisi" id="f-kondisi" class="finp">
+              <option value="">— Pilih —</option>
+              <option value="Tidak_Diketahui">Tidak Diketahui</option>
+              <option value="Musnah">Musnah</option>
+              <option value="Tinggal_Sebagian">Tinggal Sebagian</option>
+              <option value="Utuh">Utuh</option>
+            </select></div>
+        </div>
+      </section>
+
+      <!-- Lokasi -->
+      <section class="bg-cream rounded-xl border border-border overflow-hidden">
+        <div class="px-5 py-3 border-b border-border bg-parchment"><span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1"></i> Lokasi</span></div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="flab">Kabupaten / Kota</label>
+            <select name="kabupaten" id="f-kabupaten" required class="finp"><option value="">— Pilih —</option><option>Badung</option><option>Bangli</option><option>Buleleng</option><option>Denpasar</option><option>Gianyar</option><option>Jembrana</option><option>Karangasem</option><option>Klungkung</option><option>Tabanan</option></select></div>
+          <div><label class="flab">Alamat / Nama Lokasi</label><input name="alamat" id="f-alamat" required placeholder="Contoh: Jalan Veteran No. 23" class="finp"/></div>
+          <div><label class="flab">Lintang (Latitude)</label><input name="lat" type="number" step="any" placeholder="-8.xxxxx" class="finp"/></div>
+          <div><label class="flab">Bujur (Longitude)</label><input name="lon" type="number" step="any" placeholder="115.xxxxx" class="finp"/></div>
+        </div>
+      </section>
+
+      <!-- Foto -->
+      <section class="bg-cream rounded-xl border border-border overflow-hidden">
+        <div class="px-5 py-3 border-b border-border bg-parchment"><span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted"><i data-lucide="camera" class="w-3.5 h-3.5 mr-1"></i> Foto (maks. 5 gambar, JPG/PNG, ≤ 5 MB)</span></div>
+        <div class="p-5">
+          <div id="drop-zone" class="relative border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary hover:bg-primary-pale/40 transition-all"
+               onclick="document.getElementById('foto-input').click()"
+               ondragover="event.preventDefault();this.classList.add('border-primary','bg-primary-pale/40')"
+               ondragleave="this.classList.remove('border-primary','bg-primary-pale/40')"
+               ondrop="handleDrop(event)">
+            <i data-lucide="image-plus" class="w-10 h-10 text-muted mb-2"></i>
+            <p class="text-[.82rem] text-muted">Klik atau seret foto ke sini</p>
+            <p class="text-[.7rem] text-muted/70 mt-1">JPG, PNG · Maks. 5 file · 5 MB per file</p>
+            <input id="foto-input" name="foto" type="file" accept="image/jpeg,image/png" multiple class="hidden" onchange="previewFotos(this.files)"/>
+          </div>
+          <div id="foto-preview" class="flex flex-wrap gap-3 mt-3"></div>
+        </div>
+      </section>
+
+      <!-- Keterangan -->
+      <section class="bg-cream rounded-xl border border-border overflow-hidden">
+        <div class="px-5 py-3 border-b border-border bg-parchment"><span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted"><i data-lucide="message-square" class="w-3.5 h-3.5 mr-1"></i> Keterangan Tambahan</span></div>
+        <div class="p-5"><label class="flab">Deskripsi / Catatan</label><textarea name="keterangan" rows="4" placeholder="Ceritakan apa yang Anda ketahui tentang objek ini…" class="finp resize-none"></textarea></div>
+      </section>
+
+      <!-- Pelapor -->
+      <section class="bg-cream rounded-xl border border-border overflow-hidden">
+        <div class="px-5 py-3 border-b border-border bg-parchment"><span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted"><i data-lucide="user" class="w-3.5 h-3.5 mr-1"></i> Identitas Pelapor</span></div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="flab">Nama</label><input name="pelapor_nama" placeholder="Nama lengkap atau anonim" class="finp"/></div>
+          <div><label class="flab">Email / Nomor HP</label><input name="pelapor_kontak" placeholder="Untuk konfirmasi (tidak dipublikasikan)" class="finp"/></div>
+        </div>
+      </section>
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-[.75rem] text-muted max-w-sm">Dengan mengirim, Anda menyetujui bahwa data ini bersifat informatif dan akan ditinjau oleh tim.</p>
+        <button type="submit" id="submit-btn"
+                class="self-end sm:self-auto flex items-center gap-2 px-7 py-3.5 bg-blue text-white text-[.88rem] font-semibold rounded-xl ring-2 ring-blue/30 hover:bg-blue-d hover:ring-blue-d/40 transition-all cursor-pointer font-body shadow-md2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span id="btn-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          Kirim Usulan
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+let fotoFiles=[];
+function previewFotos(files){
+  const MAX_MB=5;
+  const oversized=Array.from(files).filter(f=>f.size>MAX_MB*1024*1024);
+  if(oversized.length){
+    Swal.fire({icon:'warning',title:'Ukuran File Terlalu Besar',
+      html:`File berikut melebihi batas <b>${MAX_MB} MB</b>:<br><code style="font-size:.8rem">${oversized.map(f=>f.name+' ('+( f.size/1024/1024).toFixed(1)+' MB)').join('<br>')}</code><br><br>Mohon kompres atau pilih foto lain.`,
+      confirmButtonColor:'#262FB4',confirmButtonText:'Mengerti'});
+    const dt=new DataTransfer();
+    fotoFiles.forEach(f=>dt.items.add(f));
+    document.getElementById('foto-input').files=dt.files;
+    return;
+  }
+  fotoFiles=Array.from(files).slice(0,5);
+  document.getElementById('foto-preview').innerHTML=fotoFiles.map((f,i)=>{
+    const url=URL.createObjectURL(f);
+    return `<div class="relative w-24 h-20 rounded-lg overflow-hidden border border-border group">
+      <img src="${url}" class="w-full h-full object-cover"/>
+      <button type="button" onclick="removeFoto(${i})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-ink/70 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">✕</button>
+      <div class="absolute bottom-0 left-0 right-0 bg-ink/50 text-white text-[.6rem] px-1 py-0.5 truncate">${f.name}</div>
+    </div>`;
+  }).join('');
+}
+function removeFoto(idx){
+  fotoFiles.splice(idx,1);
+  const dt=new DataTransfer();
+  fotoFiles.forEach(f=>dt.items.add(f));
+  document.getElementById('foto-input').files=dt.files;
+  previewFotos(fotoFiles);
+}
+function handleDrop(e){
+  e.preventDefault();
+  e.currentTarget.classList.remove('border-primary','bg-primary-pale/40');
+  const dt=new DataTransfer();
+  Array.from(e.dataTransfer.files).slice(0,5).forEach(f=>dt.items.add(f));
+  document.getElementById('foto-input').files=dt.files;
+  previewFotos(dt.files);
+}
+document.addEventListener('DOMContentLoaded',()=>{if(window.lucide)lucide.createIcons();});
+
+async function submit_(e){
+  e.preventDefault();
+  const nama=document.getElementById('f-nama').value.trim();
+  const kab=document.getElementById('f-kabupaten')?.value||'';
+  const ala=document.getElementById('f-alamat')?.value?.trim()||'';
+  if(!nama){
+    Swal.fire({icon:'warning',title:'Nama wajib diisi',text:'Mohon isi nama peninggalan sebelum mengirim.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-nama').focus();return;
+  }
+  if(!kab){
+    Swal.fire({icon:'warning',title:'Kabupaten/Kota wajib dipilih',text:'Mohon pilih Kabupaten / Kota lokasi peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-kabupaten').focus();return;
+  }
+  if(!ala){
+    Swal.fire({icon:'warning',title:'Alamat wajib diisi',text:'Mohon isi Alamat / Nama Lokasi peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-alamat').focus();return;
+  }
+  const kat=document.getElementById('f-kategori')?.value||'';
+  if(!kat){
+    Swal.fire({icon:'warning',title:'Kategori wajib dipilih',text:'Mohon pilih Kategori peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-kategori').focus();return;
+  }
+  const per=document.getElementById('f-periode')?.value||'';
+  if(!per){
+    Swal.fire({icon:'warning',title:'Periode Kolonial wajib dipilih',text:'Mohon pilih Periode Kolonial peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-periode').focus();return;
+  }
+  const fun=document.getElementById('f-fungsi')?.value||'';
+  if(!fun){
+    Swal.fire({icon:'warning',title:'Fungsi Lampau wajib dipilih',text:'Mohon pilih Fungsi Lampau peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-fungsi').focus();return;
+  }
+  const funKini=document.getElementById('f-fungsiKini')?.value||'';
+  if(!funKini){
+    Swal.fire({icon:'warning',title:'Fungsi Kini wajib dipilih',text:'Mohon pilih Fungsi Kini peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-fungsiKini').focus();return;
+  }
+  const kon=document.getElementById('f-kondisi')?.value||'';
+  if(!kon){
+    Swal.fire({icon:'warning',title:'Kondisi wajib dipilih',text:'Mohon pilih Kondisi peninggalan.',confirmButtonColor:'#262FB4',confirmButtonText:'OK'});
+    document.getElementById('f-kondisi').focus();return;
+  }
+  const btn=document.getElementById('submit-btn');
+  const sp=document.getElementById('btn-spinner');
+  btn.disabled=true;sp.classList.remove('hidden');
+  try{
+    const fd=new FormData(document.getElementById('form'));
+    fd.delete('foto');fotoFiles.forEach(f=>fd.append('foto',f));
+    const r=await fetch('/api/usulan',{method:'POST',body:fd});
+    const d=await r.json();
+    if(d.success){
+      await Swal.fire({
+        icon:'success',
+        title:'Usulan Terkirim!',
+        html:`<span style="font-size:.9rem;color:#5a5f88">${d.message}<br><code style="font-size:.78rem;color:#262FB4">ID: ${d.id}</code></span>`,
+        confirmButtonColor:'#A0522D',
+        confirmButtonText:'Tutup',
+        timer:8000,
+        timerProgressBar:true,
+      });
+      document.getElementById('form').reset();
+      fotoFiles=[];document.getElementById('foto-preview').innerHTML='';
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else {
+      Swal.fire({
+        icon:'error',
+        title:'Gagal Mengirim',
+        text:d.error||'Terjadi kesalahan. Coba lagi.',
+        confirmButtonColor:'#A0522D',
+        confirmButtonText:'OK',
+      });
+    }
+  } catch {
+    Swal.fire({
+      icon:'error',
+      title:'Koneksi Gagal',
+      text:'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.',
+      confirmButtonColor:'#A0522D',
+      confirmButtonText:'OK',
+    });
+  } finally {
+    btn.disabled=false;sp.classList.add('hidden');
+  }
+}
+</script>
+<style>
+.flab{display:block;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:#5a5f88;margin-bottom:.35rem;}
+.finp{width:100%;padding:.55rem .85rem;background:#f4f3f8;border:1.5px solid #d0ceea;border-radius:.5rem;font-family:'Inter',sans-serif;font-size:.86rem;color:#0d1117;outline:none;transition:border-color .15s,box-shadow .15s;}
+.finp:focus{border-color:#262FB4;box-shadow:0 0 0 3px rgba(38,47,180,.1);}
+</style>
+{% endblock %}

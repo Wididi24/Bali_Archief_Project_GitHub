@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{% block title %}Bali Archief{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="/static/images/icon.svg">
+<link rel="alternate icon" href="/static/images/icon.ico">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{
+    ink:'#0d1117', parchment:'#f4f4fa', sand:'#e4e3f2', border:'#c8c9e8',
+    blue:'#262FB4', 'blue-d':'#1c2390', 'blue-mid':'#3540c8', 'blue-pale':'#eef0fb',
+    rust:'#b5401e', gold:'#7c6020', 'gold-pale':'#f5f1e4', muted:'#5a5f88', cream:'#fafafe',
+  },
+  fontFamily:{display:['Lora','Georgia','serif'],body:['Inter','-apple-system','sans-serif']},
+  boxShadow:{sm2:'0 1px 4px rgba(38,47,180,.08)',md2:'0 4px 18px rgba(38,47,180,.12)',lg2:'0 8px 32px rgba(38,47,180,.18)'},
+}}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+{% block head_extra %}{% endblock %}
+<style>
+body{font-family:'Inter',-apple-system,sans-serif;background:#f4f4fa;color:#0d1117;}
+.font-display{font-family:'Lora',Georgia,serif;}
+.slim-scroll::-webkit-scrollbar{width:4px;}
+.slim-scroll::-webkit-scrollbar-thumb{background:#c8c9e8;border-radius:2px;}
+.leaflet-top{z-index:500!important;}
+[data-lucide]{display:inline-block;vertical-align:middle;}
+* { touch-action: manipulation; }
+input, select, textarea { font-size: max(16px, 1em); }
+{% block extra_css %}{% endblock %}
+</style>
+</head>
+<body class="bg-parchment text-ink font-body">
+
+<!-- ── NAVBAR — blue background ── -->
+<nav class="fixed top-0 left-0 right-0 z-[900] h-14 bg-blue shadow-md2">
+  <div class="flex items-center justify-between h-full px-4 md:px-6">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-2.5 no-underline shrink-0">
+      <img src="/static/images/logo.png" alt="Bali Archief logo"
+           class="w-8 h-8 rounded-full object-cover ring-2 ring-white/30"/>
+      <span class="font-display text-[1.15rem] font-bold text-white tracking-tight hidden sm:inline">
+        Bali Archief
+      </span>
+      <span class="font-display text-[1.05rem] font-bold text-white sm:hidden">
+        Bali Archief
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-1 list-none">
+      {% set links=[('/', 'Beranda'),('/rekomendasi','Rekomendasi'),('/peta','Peta'),('/usulan','Usulan')] %}
+      {% for href, label in links %}
+      <li>
+        <a href="{{ href }}"
+           class="text-[.76rem] font-semibold tracking-[.06em] uppercase px-3 py-1.5 rounded-md
+                  transition-all duration-150 no-underline
+                  {% if request.path == href %}
+                    bg-white text-blue shadow-sm
+                  {% else %}
+                    text-white/80 hover:text-white hover:bg-white/15
+                  {% endif %}">
+          {{ label }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- Hamburger - white -->
+    <button onclick="document.getElementById('mob-menu').classList.toggle('hidden')"
+            class="md:hidden flex flex-col gap-1.5 p-2 cursor-pointer">
+      <span class="block w-5 h-[2px] bg-white/80 rounded"></span>
+      <span class="block w-5 h-[2px] bg-white/80 rounded"></span>
+      <span class="block w-5 h-[2px] bg-white/80 rounded"></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown — white bg -->
+  <div id="mob-menu" class="hidden md:hidden absolute top-14 left-0 right-0 bg-cream border-b border-border shadow-lg2 z-50">
+    {% for href, label, icon in [('/', 'Beranda', 'home'),('/rekomendasi','Rekomendasi','sparkles'),('/peta','Peta','map'),('/usulan','Usulan','clipboard')] %}
+    <a href="{{ href }}"
+       class="flex items-center gap-3 px-5 py-3.5 text-sm font-medium border-b border-border/40 no-underline
+              {% if request.path == href %}text-blue bg-blue-pale font-semibold{% else %}text-muted hover:bg-blue-pale hover:text-blue{% endif %} transition-colors">
+      <i data-lucide="{{ icon }}" class="w-4 h-4"></i>
+      {{ label }}
+    </a>
+    {% endfor %}
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+{% block footer %}
+<footer class="bg-blue-d text-blue-pale/70 py-10 px-5">
+  <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8">
+    <div>
+      <h4 class="text-xs font-semibold uppercase tracking-widest text-blue-pale/90 mb-3">Teknologi</h4>
+      <ul class="text-xs space-y-1.5">
+        <li>OWL · Protégé · Flask</li>
+        <li>Wu-Palmer Semantic Similarity</li>
+        <li>Jaccard Similarity</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-semibold uppercase tracking-widest text-blue-pale/90 mb-3">Data</h4>
+      <ul class="text-xs space-y-1.5">
+        <li>Sumber: Balai Pelestarian Kebudayaan Bali</li>
+        <li>Data Periode Kolonial Belanda &amp; Pendudukan Jepang</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-2xl mx-auto mt-8 pt-5 border-t border-white/10 text-xs text-center text-blue-pale/40">
+    Tugas Akhir · Program Studi Teknik Informatika
+    <br> 2026
+  </div>
+</footer>
+{% endblock %}
+
+{% block scripts %}{% endblock %}
+<script>
+// Initialize Lucide icons after every page load
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide) lucide.createIcons();
+});
+</script>
+</body>
+</html>

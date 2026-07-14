@@ -1,0 +1,219 @@
+{% extends "base.html" %}@media(hover:hover){.fchip:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+{% block title %}Rekomendasi · Bali Archief{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen">
+  <div class="bg-cream border-b border-border px-4 md:px-6 py-5">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="font-display text-[1.8rem] font-bold text-ink leading-tight mb-4">Rekomendasi <span class="text-primary">Peninggalan Serupa</span></h1>
+      <div class="flex items-center gap-2 max-w-2xl mb-3">
+        <div class="relative flex-1">
+          <input id="search" type="search" placeholder="Cari peninggalan ..." class="w-full pl-10 pr-4 py-3 bg-parchment border-[1.5px] border-border rounded-xl font-body text-[.9rem] text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 placeholder:text-muted transition-all"/>
+        </div>
+        <button onclick="openRekModal()" class="md:hidden shrink-0 w-[46px] h-[46px] rounded-xl border border-border bg-parchment flex items-center justify-center text-muted relative">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span id="rek-filter-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 bg-blue text-white text-[.55rem] font-bold rounded-full flex items-center justify-center leading-none"></span>
+        </button>
+      </div>
+      <!-- Desktop filters (md+) -->
+      <div class="hidden md:flex flex-col gap-y-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[.67rem] font-semibold uppercase tracking-widest text-muted w-16 shrink-0">Kategori:</span>
+          <button class="fchip active" data-g="kat" data-v="all">Semua</button>
+          <button class="fchip" data-g="kat" data-v="Bangunan"><i data-lucide="building-2" class="w-3.5 h-3.5"></i> Bangunan</button>
+          <button class="fchip" data-g="kat" data-v="Situs"><i data-lucide="landmark" class="w-3.5 h-3.5"></i> Situs</button>
+          <button class="fchip" data-g="kat" data-v="Struktur"><i data-lucide="brick-wall" class="w-3.5 h-3.5"></i> Struktur</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[.67rem] font-semibold uppercase tracking-widest text-muted w-16 shrink-0">Periode:</span>
+          <button class="fchip active" data-g="per" data-v="all">Semua</button>
+          <button class="fchip" data-g="per" data-v="Kolonial_Belanda">Kolonial Belanda</button>
+          <button class="fchip" data-g="per" data-v="Pendudukan_Jepang">Pendudukan Jepang</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[.67rem] font-semibold uppercase tracking-widest text-muted w-16 shrink-0">Kondisi:</span>
+          <button class="fchip active" data-g="kon" data-v="all">Semua</button>
+          <button class="fchip" data-g="kon" data-v="Utuh">Utuh</button>
+          <button class="fchip" data-g="kon" data-v="Tinggal_Sebagian">Sebagian</button>
+          <button class="fchip" data-g="kon" data-v="Musnah">Musnah</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[.67rem] font-semibold uppercase tracking-widest text-muted w-16 shrink-0">Kab/Kota:</span>
+          <button class="fchip active" data-g="kab" data-v="all">Semua</button>
+          <button class="fchip" data-g="kab" data-v="Badung">Badung</button>
+          <button class="fchip" data-g="kab" data-v="Bangli">Bangli</button>
+          <button class="fchip" data-g="kab" data-v="Buleleng">Buleleng</button>
+          <button class="fchip" data-g="kab" data-v="Denpasar">Denpasar</button>
+          <button class="fchip" data-g="kab" data-v="Gianyar">Gianyar</button>
+          <button class="fchip" data-g="kab" data-v="Jembrana">Jembrana</button>
+          <button class="fchip" data-g="kab" data-v="Karangasem">Karangasem</button>
+          <button class="fchip" data-g="kab" data-v="Klungkung">Klungkung</button>
+          <button class="fchip" data-g="kab" data-v="Tabanan">Tabanan</button>
+        </div>
+      </div>
+
+      <!-- Mobile: category chips + filter icon button -->
+
+    </div>
+  </div>
+  <div class="max-w-5xl mx-auto px-4 md:px-6 pt-5 pb-12">
+    <div class="flex items-center gap-2 mb-4 text-[.73rem] text-muted">
+      <i data-lucide="list" class="w-4 h-4 text-muted"></i> Menampilkan <strong id="gc" class="text-ink">—</strong> peninggalan · Klik untuk melihat rekomendasi
+    </div>
+    <div id="grid" class="grid gap-2" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <div class="col-span-full flex items-center justify-center gap-2 py-12 text-muted"><div class="w-4 h-4 border-2 border-sand border-t-primary rounded-full animate-spin"></div> Memuat…</div>
+    </div>
+  </div>
+</div>
+  <!-- ── FILTER MODAL (mobile) ── -->
+  <div id="rek-filter-modal" class="hidden fixed inset-0 z-[950] flex items-end sm:items-center justify-center md:hidden">
+    <div class="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onclick="closeRekModal()"></div>
+    <div class="relative bg-cream rounded-t-2xl w-full shadow-lg2 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <span class="font-display font-semibold text-[1rem] text-ink">Filter Peninggalan</span>
+        <button onclick="closeRekModal()" class="w-7 h-7 rounded-full bg-sand flex items-center justify-center text-muted hover:bg-border transition-colors text-sm">✕</button>
+      </div>
+      <div class="px-5 py-4 space-y-5 max-h-[65vh] overflow-y-auto slim-scroll">
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kategori</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod2 active" data-g2="kat2">Semua</button>
+            <button class="fmod2" data-g2="kat2" data-v2="Bangunan">Bangunan</button>
+            <button class="fmod2" data-g2="kat2" data-v2="Situs">Situs</button>
+            <button class="fmod2" data-g2="kat2" data-v2="Struktur">Struktur</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Periode</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod2 active" data-g2="per">Semua</button>
+            <button class="fmod2" data-g2="per" data-v2="Kolonial_Belanda">Kolonial Belanda</button>
+            <button class="fmod2" data-g2="per" data-v2="Pendudukan_Jepang">Pendudukan Jepang</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kondisi</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod2 active" data-g2="kon">Semua</button>
+            <button class="fmod2" data-g2="kon" data-v2="Utuh">Utuh</button>
+            <button class="fmod2" data-g2="kon" data-v2="Tinggal_Sebagian">Sebagian</button>
+            <button class="fmod2" data-g2="kon" data-v2="Musnah">Musnah</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kabupaten / Kota</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod2 active" data-g2="kab">Semua</button>
+            <button class="fmod2" data-g2="kab" data-v2="Badung">Badung</button>
+            <button class="fmod2" data-g2="kab" data-v2="Bangli">Bangli</button>
+            <button class="fmod2" data-g2="kab" data-v2="Buleleng">Buleleng</button>
+            <button class="fmod2" data-g2="kab" data-v2="Denpasar">Denpasar</button>
+            <button class="fmod2" data-g2="kab" data-v2="Gianyar">Gianyar</button>
+            <button class="fmod2" data-g2="kab" data-v2="Jembrana">Jembrana</button>
+            <button class="fmod2" data-g2="kab" data-v2="Karangasem">Karangasem</button>
+            <button class="fmod2" data-g2="kab" data-v2="Klungkung">Klungkung</button>
+            <button class="fmod2" data-g2="kab" data-v2="Tabanan">Tabanan</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 px-5 py-4 border-t border-border bg-parchment">
+        <button onclick="clearRekModal()" class="flex-1 py-2.5 rounded-xl border border-border text-[.85rem] font-medium text-muted hover:border-primary hover:text-primary transition-colors">Atur Ulang</button>
+        <button onclick="closeRekModal()" class="flex-1 py-2.5 rounded-xl bg-blue text-white text-[.85rem] font-semibold hover:opacity-90 transition-opacity">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+const KC={Bangunan:'#990505',Situs:'#f8fc03',Struktur:'#140775',Kawasan:'#057c1e'};
+const IC={
+  building:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
+  landmark:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  brickWall:  '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></svg>',
+};
+const KI={Bangunan:IC.building,Situs:IC.landmark,Struktur:IC.brickWall};
+const KB={Bangunan:'#fdf0f0',Situs:'#feffd6',Struktur:'#edeeff',Kawasan:'#edf7ef'};
+let all=[],sel=null,fKat='all',fPer='all',fKon='all',fKab='all',q='';
+async function init(){const r=await fetch('/api/peninggalan');all=await r.json();render();}
+function vis(){const lq=q.toLowerCase();return all.filter(h=>{if(fKat!=='all'&&!h.kategori.includes(fKat))return false;if(fPer!=='all'&&!h.periode.includes(fPer))return false;if(fKon!=='all'&&!h.kondisi.includes(fKon))return false;if(fKab!=='all'&&(h.kabupaten||'')!==fKab)return false;if(q&&!h.nama.toLowerCase().includes(lq)&&!(h.kabupaten||'').toLowerCase().includes(lq)&&!h.fungsi.some(f=>f.toLowerCase().includes(lq)))return false;return true;});}
+function render(){
+  const items=vis();document.getElementById('gc').textContent=items.length;const el=document.getElementById('grid');
+  if(!items.length){el.innerHTML='<div class="col-span-full text-center py-16 text-muted text-sm">Tidak ada hasil.</div>';return;}
+  el.innerHTML=items.map(h=>{
+    const k=h.kategori[0]||'Bangunan',col=KC[k]||'#A0522D',ic=KI[k]||IC.building,bg=KB[k]||'#f5ede8';
+    const per=h.periode[0]?h.periode[0].replace(/_/g,' '):'';
+    const fun=h.fungsi[0]?h.fungsi[0].replace(/_/g,' '):'';
+    const isSel=h.id===sel;
+    return `<div class="rounded-xl overflow-hidden border bg-cream transition-all duration-150 cursor-pointer ${isSel?'border-primary shadow-md2 ring-2 ring-primary/15':'border-border hover:border-primary hover:shadow-md2'}" style="border-left:4px solid ${isSel?col:bg}" data-id="${h.id}" onclick="toggle('${h.id}')">
+      <div class="flex items-start gap-2.5 p-3">
+        <div class="w-10 h-10 rounded-lg shrink-0 flex items-center justify-center text-xl" style="background:${bg};color:${k==='Situs'?'#090b5e':col}">${ic}</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-[.87rem] font-medium text-ink truncate">${h.nama}</div>
+          <div class="text-[.7rem] text-muted truncate mb-1">${h.lokasi[0]||'—'}${h.kabupaten?' · '+h.kabupaten:''}</div>
+          <div class="flex gap-1 flex-wrap">
+            <span class="text-[.64rem] font-medium px-1.5 py-0.5 rounded" style="background:${bg};color:${k==='Situs'?'#090b5e':col}">${k}</span>
+            ${per?`<span class="text-[.64rem] px-1.5 py-0.5 rounded bg-sand/50 text-muted">${per}</span>`:''}
+            ${fun?`<span class="text-[.64rem] px-1.5 py-0.5 rounded bg-gold-pale text-gold">${fun}</span>`:''}
+          </div>
+        </div>
+        <a href="/detail/${h.id}" onclick="event.stopPropagation()" class="shrink-0 w-8 h-8 rounded-lg border border-border flex items-center justify-center text-muted hover:bg-primary hover:border-primary hover:text-white transition-all ml-1 no-underline font-medium text-lg">›</a>
+      </div>
+      <div id="rp-${h.id}" class="${isSel?'block':'hidden'} border-t border-border/50 bg-primary-pale">
+        <div id="rc-${h.id}" class="p-3">
+          <div class="flex items-center gap-2 text-muted text-xs py-2"><div class="w-3.5 h-3.5 border-2 border-sand border-t-primary rounded-full animate-spin"></div> Menghitung…</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  if(sel&&items.find(h=>h.id===sel))loadRek(sel);
+}
+async function toggle(id){if(sel===id){sel=null;render();return;}sel=id;render();const el=document.querySelector('[data-id="'+id+'"]');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),40);await loadRek(id);}
+async function loadRek(id){const el=document.getElementById('rc-'+id);if(!el)return;try{const r=await fetch('/api/rekomendasi/'+id);const d=await r.json();renderRek(id,d);}catch{if(el)el.innerHTML='<p class="text-xs text-rust py-2">Gagal memuat.</p>';}}
+function renderRek(id,data){
+  const el=document.getElementById('rc-'+id);if(!el)return;
+  el.innerHTML=`<div class="text-[.62rem] font-bold uppercase tracking-[.12em] text-primary mb-2 flex items-center gap-1.5"><span class="inline-block w-3 h-[2px] bg-primary rounded"></span>Rekomendasi Serupa<a href="/detail/${data.id}" onclick="event.stopPropagation()" class="ml-auto text-primary hover:underline normal-case tracking-normal font-medium">Lihat Detail →</a></div>
+  <div class="flex flex-col gap-1.5">${data.recommendations.map((r,i)=>{const pct=Math.round(r.similarity.total*100);const fun=r.fungsi&&r.fungsi[0]?r.fungsi[0].replace(/_/g,' '):'';const per=r.periode.map(p=>p.replace(/_/g,' ')).join(', ')||'—';const k=r.kategori[0]||'Bangunan',col=KC[k]||'#A0522D';return `<a href="/detail/${r.id}" onclick="event.stopPropagation()" class="flex items-center gap-2 bg-cream rounded-lg border border-primary/10 p-2.5 hover:shadow-sm2 transition-shadow no-underline text-ink"><span class="font-display text-xl font-bold text-sand min-w-[18px] text-center">${i+1}</span><div class="flex-1 min-w-0"><div class="text-[.82rem] font-medium text-ink truncate">${r.nama}</div><div class="text-[.69rem] text-muted truncate">${k}${fun?' · '+fun:''} · ${per}</div></div><div class="text-right min-w-[52px]"><div class="font-display font-bold text-primary text-[.95rem]">${pct}%</div><div class="h-1 bg-sand rounded-full mt-0.5 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-primary to-primary-mid" style="width:${pct}%"></div></div></div></a>`;}).join('')}</div>
+  <div class="mt-2.5 pt-2 border-t border-primary/10 text-[.65rem] text-muted leading-relaxed"><strong>Wu-Palmer</strong>: Kategori 25%, Fungsi 25%, Periode 20%, Kondisi 10% · <strong>Jaccard</strong>: Bahan 15%, Lokasi 5%</div>`;}
+document.getElementById('search').addEventListener('input',e=>{q=e.target.value;render();});
+function openRekModal(){
+  const map2={'per':fPer,'kon':fKon,'kab':fKab,'kat2':fKat};
+  document.querySelectorAll('.fmod2').forEach(b=>{
+    const g=b.dataset.g2,v=b.dataset.v2||'all';
+    b.classList.toggle('active',map2[g]===v);
+  });
+  document.getElementById('rek-filter-modal').classList.remove('hidden');
+  if(window.lucide)lucide.createIcons();
+}
+function closeRekModal(){document.getElementById('rek-filter-modal').classList.add('hidden');}
+function clearRekModal(){
+  fPer='all';fKon='all';fKab='all';
+  document.querySelectorAll('.fmod2').forEach(b=>b.classList.toggle('active',!b.dataset.v2));
+  ['per','kon','kab'].forEach(g=>{document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>b.classList.toggle('active',b.dataset.v==='all'));});
+  updateRekBadge();sel=null;render();
+}
+function updateRekBadge(){
+  let n=0;if(fPer!=='all')n++;if(fKon!=='all')n++;if(fKab!=='all')n++;
+  const b=document.getElementById('rek-filter-badge');
+  if(b){b.textContent=n;b.classList.toggle('hidden',n===0);}
+}
+document.querySelectorAll('.fmod2').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.g2,v=b.dataset.v2||'all';
+  document.querySelectorAll('[data-g2="'+g+'"]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(g==='kat2'){fKat=v;}
+  if(g==='per'){fPer=v;document.querySelectorAll('[data-g="per"]').forEach(x=>x.classList.toggle('active',x.dataset.v===v));}
+  if(g==='kon'){fKon=v;document.querySelectorAll('[data-g="kon"]').forEach(x=>x.classList.toggle('active',x.dataset.v===v));}
+  if(g==='kab'){fKab=v;document.querySelectorAll('[data-g="kab"]').forEach(x=>x.classList.toggle('active',x.dataset.v===v));}
+  updateRekBadge();sel=null;render();
+}));
+document.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.g;document.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(g==='kat')fKat=b.dataset.v;if(g==='per')fPer=b.dataset.v;if(g==='kon')fKon=b.dataset.v;if(g==='kab')fKab=b.dataset.v;sel=null;render();updateRekBadge();}));
+init(); setTimeout(()=>{if(window.lucide)lucide.createIcons();},50); (()=>{if(window.lucide)lucide.createIcons();});
+</script>
+<style>
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}.no-scrollbar::-webkit-scrollbar{display:none;}
+.fmod2{padding:.3rem .85rem;border-radius:20px;font-size:.8rem;font-weight:500;border:1.5px solid #c8c9e8;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;}
+.fmod2.active{background:#262FB4;border-color:#262FB4;color:white;}@media(hover:hover){.fmod2:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+.fchip{padding:.22rem .65rem;border-radius:20px;font-size:.7rem;font-weight:500;border:1px solid #d0ceea;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;}
+.fchip.active{background:#262FB4;border-color:#262FB4;color:white;}
+</style>
+{% endblock %}

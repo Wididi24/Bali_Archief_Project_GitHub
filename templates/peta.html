@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% block title %}Peta · Bali Archief{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>{% endblock %}
+{% block extra_css %}
+/* Fullscreen hides nav + control bar, only map + exit btn remain */
+body.fs-active nav,
+body.fs-active .peta-bar { display:none!important; }
+body.fs-active .peta-root { top:0!important; }
+{% endblock %}
+{% block content %}
+<div class="peta-root fixed left-0 right-0 bottom-0 flex flex-col" style="top:56px">
+  <!-- CONTROL BAR -->
+  <div class="peta-bar px-4 md:px-5 py-2 bg-cream border-b border-border shrink-0">
+    <!-- DESKTOP: single row — title + chips + actions right -->
+    <div class="hidden md:flex items-center gap-2">
+      <span class="font-display text-[1rem] font-semibold text-ink shrink-0 flex items-center gap-1.5"><i data-lucide="map" class="w-4 h-4"></i> Peta Sebaran</span>
+      <div class="flex items-center gap-1.5">
+        <button class="pf active" data-kat="all">Semua</button>
+        <button class="pf" data-kat="Bangunan"><span class="w-2 h-2 rounded-full inline-block" style="background:#990505"></span> Bangunan</button>
+        <button class="pf" data-kat="Situs"><span class="w-2 h-2 rounded-full inline-block" style="background:#f8fc03"></span> Situs</button>
+        <button class="pf" data-kat="Struktur"><span class="w-2 h-2 rounded-full inline-block" style="background:#140775"></span> Struktur</button>
+      </div>
+      <div class="ml-auto flex items-center gap-1.5">
+        <button onclick="openPetaModal()" class="pf relative" id="peta-filter-btn">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filter
+          <span id="peta-filter-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 bg-blue text-white text-[.55rem] font-bold rounded-full flex items-center justify-center leading-none"></span>
+        </button>
+        <span class="text-[.72rem] text-muted px-2.5 py-1 bg-parchment rounded-full border border-border shrink-0"><strong id="cnt" class="text-ink">—</strong> titik</span>
+        <button id="btn-reset" class="pf"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset</button>
+        <button id="btn-fs" class="pf"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Layar Penuh</button>
+      </div>
+    </div>
+    <!-- MOBILE: two rows -->
+    <div class="md:hidden flex flex-col gap-1.5 py-0.5">
+      <!-- Row 1: title -->
+      <span class="font-display text-[1rem] font-semibold text-ink flex items-center gap-1.5"><i data-lucide="map" class="w-4 h-4"></i> Peta Sebaran</span>
+      <!-- Row 2: buttons left-aligned, starting under the map icon -->
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button onclick="openPetaModal()" class="pf relative" id="peta-filter-btn-mob">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filter
+          <span id="peta-filter-badge-mob" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 bg-blue text-white text-[.55rem] font-bold rounded-full flex items-center justify-center leading-none"></span>
+        </button>
+        <span class="text-[.72rem] text-muted px-2.5 py-1 bg-parchment rounded-full border border-border shrink-0"><strong id="cnt-mob" class="text-ink">—</strong> titik</span>
+        <button id="btn-reset-mob" class="pf"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset</button>
+        <button id="btn-fs-mob" class="pf"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Layar Penuh</button>
+      </div>
+    </div>
+  </div>
+  <!-- MAP -->
+  <div id="main-map" class="flex-1 min-h-0 relative">
+    <div id="legend" class="absolute bottom-6 left-4 z-[600] bg-cream/95 backdrop-blur-sm border border-border rounded-xl p-3 shadow-md2 min-w-[145px]">
+      <div class="text-[.63rem] font-bold uppercase tracking-[.11em] text-muted mb-2">Legenda Kategori</div>
+      <div id="leg-rows"></div>
+    </div>
+  </div>
+</div>
+<!-- Fullscreen exit — shown via JS when FS active -->
+<button id="fs-exit" onclick="exitFS()" style="display:none"
+        class="fixed top-4 right-4 z-[1200] flex items-center gap-2 px-4 py-2 bg-cream border border-border rounded-lg shadow-md2 text-[.78rem] font-medium text-muted hover:text-rust hover:border-rust transition-colors font-body cursor-pointer">
+  <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i> Tutup Layar Penuh
+</button>
+<!-- ── FILTER MODAL ── -->
+<div id="peta-filter-modal" class="hidden fixed inset-0 z-[950] flex items-end sm:items-center justify-center">
+  <div class="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onclick="closePetaModal()"></div>
+  <div class="relative bg-cream rounded-t-2xl sm:rounded-2xl w-full sm:max-w-sm shadow-lg2 overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+      <span class="font-display font-semibold text-[1rem] text-ink">Filter Peta</span>
+      <button onclick="closePetaModal()" class="w-7 h-7 rounded-full bg-sand flex items-center justify-center text-muted hover:bg-border transition-colors text-sm">✕</button>
+    </div>
+    <div class="px-5 py-4 space-y-5 max-h-[65vh] overflow-y-auto slim-scroll">
+      <div>
+        <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kategori</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="pmf active" data-pm="kat2">Semua</button>
+          <button class="pmf" data-pm="kat2" data-pv="Bangunan">Bangunan</button>
+          <button class="pmf" data-pm="kat2" data-pv="Situs">Situs</button>
+          <button class="pmf" data-pm="kat2" data-pv="Struktur">Struktur</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Periode</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="pmf active" data-pm="per">Semua</button>
+          <button class="pmf" data-pm="per" data-pv="Kolonial_Belanda">Kolonial Belanda</button>
+          <button class="pmf" data-pm="per" data-pv="Pendudukan_Jepang">Pendudukan Jepang</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kondisi</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="pmf active" data-pm="kon">Semua</button>
+          <button class="pmf" data-pm="kon" data-pv="Utuh">Utuh</button>
+          <button class="pmf" data-pm="kon" data-pv="Tinggal_Sebagian">Sebagian</button>
+          <button class="pmf" data-pm="kon" data-pv="Musnah">Musnah</button>
+        </div>
+      </div>
+      <div>
+        <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kabupaten / Kota</div>
+        <div class="flex flex-wrap gap-2">
+          <button class="pmf active" data-pm="kab">Semua</button>
+          <button class="pmf" data-pm="kab" data-pv="Badung">Badung</button>
+          <button class="pmf" data-pm="kab" data-pv="Bangli">Bangli</button>
+          <button class="pmf" data-pm="kab" data-pv="Buleleng">Buleleng</button>
+          <button class="pmf" data-pm="kab" data-pv="Denpasar">Denpasar</button>
+          <button class="pmf" data-pm="kab" data-pv="Gianyar">Gianyar</button>
+          <button class="pmf" data-pm="kab" data-pv="Jembrana">Jembrana</button>
+          <button class="pmf" data-pm="kab" data-pv="Karangasem">Karangasem</button>
+          <button class="pmf" data-pm="kab" data-pv="Klungkung">Klungkung</button>
+          <button class="pmf" data-pm="kab" data-pv="Tabanan">Tabanan</button>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-2 px-5 py-4 border-t border-border bg-parchment">
+      <button onclick="clearPetaFilters()" class="flex-1 py-2.5 rounded-xl border border-border text-[.85rem] font-medium text-muted hover:border-blue hover:text-blue transition-colors">Atur Ulang</button>
+      <button onclick="closePetaModal()" class="flex-1 py-2.5 rounded-xl bg-blue text-white text-[.85rem] font-semibold hover:opacity-90 transition-opacity">Terapkan</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const KC={Bangunan:'#990505',Situs:'#f8fc03',Struktur:'#140775',Kawasan:'#057c1e'};
+const KI={Bangunan:'',Situs:'',Struktur:'',Kawasan:''};
+const BALI_BOUNDS=L.latLngBounds([-9.0,114.3],[-7.8,116.0]);
+let all=[],map,wrap,allM=[],aKat='all',aPer='all',aKon='all',aKab='all';
+
+async function init(){
+  const r=await fetch('/api/peninggalan');all=await r.json();
+  map=L.map('main-map',{maxBounds:BALI_BOUNDS,maxBoundsViscosity:1.0,minZoom:8,maxZoom:18}).setView([-8.4,115.1],10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(map);
+  map.getContainer().appendChild(document.getElementById('legend'));
+  wrap=document.querySelector('.fixed.left-0.right-0.bottom-0');
+  build();renderLeg();
+}
+function katCol(h){const k=h.kategori[0]||'Bangunan';return{k,col:KC[k]||'#A0522D'};}
+function mkI(c,sz=19){return L.divIcon({html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${c};border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,.35)"></div>`,className:'',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});}
+function pop(h){const{k,col:c}=katCol(h);
+  const lokasi=[h.lokasi[0],h.kabupaten].filter(Boolean).join(' · ');
+  const fun=h.fungsi.map(f=>f.replace(/_/g,' ')).join(', ');
+  const img=h.thumbnail||'/static/images/image_not_available.jpg';
+  return `<div style="font-family:Inter,sans-serif;width:240px">
+    <div style="height:96px;overflow:hidden;background:#e4e3f2;position:relative">
+      <img src="${img}" style="width:100%;height:100%;object-fit:cover" onerror="this.src='/static/images/image_not_available.jpg'"/>
+      <div style="position:absolute;top:5px;left:5px;background:${c};color:white;padding:2px 6px;border-radius:4px;font-size:.62rem;font-weight:600">${KI[k]||''} ${k}</div>
+    </div>
+    <div style="padding:9px 10px">
+      <div style="font-family:Lora,serif;font-size:.92rem;font-weight:600;color:#0d1117;margin-bottom:2px;line-height:1.3">${h.nama}</div>
+      <div style="font-size:.7rem;color:#5a5f88;margin-bottom:${fun?'2':'6'}px">${lokasi||'—'}</div>
+      ${fun?`<div style="font-size:.69rem;color:#7c6020;margin-bottom:6px;font-style:italic">${fun}</div>`:''}
+      <a href="/detail/${h.id}" style="display:inline-block;padding:4px 12px;border-radius:5px;background:#262FB4;color:white;font-size:.72rem;font-weight:500;text-decoration:none">Lihat Detail →</a>
+    </div></div>`;}
+
+function filt(){return all.filter(h=>{if(!h.lat||!h.lon)return false;if(aKat!=='all'&&!h.kategori.includes(aKat))return false;if(aPer!=='all'&&!h.periode.includes(aPer))return false;if(aKon!=='all'&&!h.kondisi.includes(aKon))return false;if(aKab!=='all'&&(h.kabupaten||'')!==aKab)return false;return true;});}
+function build(){allM.forEach(m=>map.removeLayer(m));allM=[];const items=filt();items.forEach(h=>{const{k,col:c}=katCol(h);const m=L.marker([+h.lat,+h.lon],{icon:mkI(c,k==='Situs'?23:19)}).addTo(map).bindPopup(pop(h),{maxWidth:280,className:'bapop2'});allM.push(m);});document.getElementById('cnt').textContent=allM.length;const _cm=document.getElementById('cnt-mob');if(_cm)_cm.textContent=allM.length;}
+function renderLeg(){const wc=all.filter(h=>h.lat&&h.lon);document.getElementById('leg-rows').innerHTML=['Bangunan','Kawasan','Situs','Struktur'].map(k=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:.74rem;color:#0d1117"><div style="width:12px;height:12px;border-radius:50%;background:${KC[k]};border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.2);flex-shrink:0"></div>${k}<span style="margin-left:auto;font-size:.67rem;color:#5a5f88">${wc.filter(h=>h.kategori.includes(k)).length}</span></div>`).join('')+`<div style="font-size:.67rem;color:#5a5f88;margin-top:4px;padding-top:4px;border-top:1px solid #d0ceea">${all.length-wc.length} belum dipetakan</div>`;}
+document.querySelectorAll('[data-kat]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-kat]').forEach(x=>x.classList.remove('active'));b.classList.add('active');aKat=b.dataset.kat;build();}));
+function openPetaModal(){
+  // Sync modal state
+  const map2={'per':aPer,'kon':aKon,'kab':aKab,'kat2':aKat};
+  document.querySelectorAll('.pmf').forEach(b=>{
+    const g=b.dataset.pm,v=b.dataset.pv||'all';
+    b.classList.toggle('active',map2[g]===v);
+  });
+  document.getElementById('peta-filter-modal').classList.remove('hidden');
+  if(window.lucide)lucide.createIcons();
+}
+function closePetaModal(){document.getElementById('peta-filter-modal').classList.add('hidden');}
+function clearPetaFilters(){
+  aPer='all';aKon='all';aKab='all';aKat='all';
+  document.querySelectorAll('.pmf').forEach(b=>b.classList.toggle('active',!b.dataset.pv));
+  document.querySelectorAll('[data-kat]').forEach(x=>x.classList.toggle('active',x.dataset.kat==='all'));
+  updatePetaBadge();build();
+}
+function updatePetaBadge(){
+  let n=0;if(aPer!=='all')n++;if(aKon!=='all')n++;if(aKab!=='all')n++;
+  ['peta-filter-badge','peta-filter-badge-mob'].forEach(id=>{const b=document.getElementById(id);if(b){b.textContent=n;b.classList.toggle('hidden',n===0);}});
+}
+document.querySelectorAll('.pmf').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.pm,v=b.dataset.pv||'all';
+  document.querySelectorAll('[data-pm="'+g+'"]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(g==='kat2'){aKat=v;document.querySelectorAll('[data-kat]').forEach(x=>x.classList.toggle('active',x.dataset.kat===v));}
+  if(g==='kat2'){aKat=v;document.querySelectorAll('[data-kat]').forEach(x=>x.classList.toggle('active',x.dataset.kat===v));}
+  if(g==='per')aPer=v;
+  if(g==='kon')aKon=v;
+  if(g==='kab')aKab=v;
+  updatePetaBadge();build();
+}));
+document.getElementById('btn-reset').addEventListener('click',()=>map.setView([-8.4,115.1],10));
+// Mobile button wiring
+const _brm=document.getElementById('btn-reset-mob');if(_brm)_brm.addEventListener('click',()=>map.setView([-8.4,115.1],10));
+const _bfm=document.getElementById('btn-fs-mob');if(_bfm)_bfm.addEventListener('click',()=>{
+  document.getElementById('btn-fs').click();
+});
+const _pfm=document.getElementById('peta-filter-btn-mob');if(_pfm)_pfm.addEventListener('click',openPetaModal);
+document.getElementById('btn-fs').addEventListener('click',()=>{
+  document.body.classList.add('fs-active');
+  document.getElementById('fs-exit').style.display='flex';
+  document.getElementById('btn-fs').style.display='none';
+  // Hide navbar and control bar
+  const nav=document.querySelector('nav');
+  const bar=document.querySelector('.peta-bar');
+  if(nav) nav.style.display='none';
+  if(bar) bar.style.display='none';
+  wrap.style.top='0';
+  setTimeout(()=>map.invalidateSize(),80);
+});
+function exitFS(){
+  document.body.classList.remove('fs-active');
+  document.getElementById('fs-exit').style.display='none';
+  document.getElementById('btn-fs').style.display='';
+  const nav=document.querySelector('nav');
+  const bar=document.querySelector('.peta-bar');
+  if(nav) nav.style.display='';
+  if(bar) bar.style.display='';
+  wrap.style.top='56px';
+  setTimeout(()=>map.invalidateSize(),80);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fs-active'))exitFS();});
+init();setTimeout(()=>{if(window.lucide)lucide.createIcons();},100);
+</script>
+<style>
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}.no-scrollbar::-webkit-scrollbar{display:none;}
+.pmf{padding:.3rem .85rem;border-radius:20px;font-size:.8rem;font-weight:500;border:1.5px solid #c8c9e8;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;}
+.pmf.active{background:#262FB4;border-color:#262FB4;color:white;}@media(hover:hover){.pmf:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+.pf{padding:.22rem .65rem;border-radius:20px;font-size:.7rem;font-weight:500;border:1px solid #d0ceea;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:4px;}
+.pf.active{background:#262FB4;border-color:#262FB4;color:white;}@media(hover:hover){.pf:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+
+.bapop2 .leaflet-popup-content-wrapper{padding:0;border-radius:10px;overflow:hidden;box-shadow:0 4px 22px rgba(38,47,180,.18);}
+.bapop2 .leaflet-popup-content{margin:0;}
+</style>
+{% endblock %}

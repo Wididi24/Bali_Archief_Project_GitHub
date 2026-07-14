@@ -1,0 +1,5306 @@
+{
+  "config": {
+    "k": 5,
+    "n_queries": 95,
+    "n_total_heritage": 96,
+    "metric": "NDCG@K with 6-dimension graded relevance",
+    "grading_scheme": {
+      "gate_1": "KategoriPeninggalan must match (required)",
+      "gate_2": "PeriodeKolonial must match if both have data (required)",
+      "additive": {
+        "FungsiLampau exact match": "+2",
+        "Bahan overlap (Jaccard>0)": "+1",
+        "Kondisi exact match": "+1",
+        "Lokasi overlap": "+1"
+      },
+      "grade_range": "0 (not relevant, omitted) to 5 (all dimensions match)",
+      "owa_rule": "Missing data contributes 0 — not penalised"
+    },
+    "justification": "6-dimension grading produces higher Kendall tau correlation between grade ordering and similarity ranking than 3-dimension grading (mean tau 0.499 vs 0.320, improvement in 83.2% of queries). Ref: Shani & Gunawardana (2011)."
+  },
+  "aggregate": {
+    "Mean_NDCG@5": 0.9577,
+    "Min_NDCG@5": 0.4394,
+    "Max_NDCG@5": 1.0
+  },
+  "per_query": [
+    {
+      "query_id": "Aula_Batalyon_Zeni_Tempur_18",
+      "query_nama": "Aula Batalyon Zeni Tempur 18",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+          "nama": "Gudang Alat Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+          "nama": "Ruang Staf Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Balai_Bengong_Museum_Bali",
+      "query_nama": "Balai Bengong Museum Bali",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 10,
+        "3": 8
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Kulkul_Museum_Bali",
+          "nama": "Bale Kulkul Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Bundar_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Bundar Taman Ujung Sukasada",
+      "n_graded": 30,
+      "grade_dist": {
+        "1": 26,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Lunjuk_Taman_Ujung_Sukasada",
+          "nama": "Bale Lunjuk Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+          "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 0.55,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Gili_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Gili Taman Ujung Sukasada",
+      "n_graded": 30,
+      "grade_dist": {
+        "1": 14,
+        "2": 15,
+        "3": 1
+      },
+      "DCG@5": 6.8969,
+      "IDCG@5": 6.8969,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+          "nama": "Gedung Bale Bengong Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedung_Pecanangan_Museum_Le_Mayeur",
+          "nama": "Gedung Pecanangan Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Kambang_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Kambang Taman Ujung Sukasada",
+      "n_graded": 30,
+      "grade_dist": {
+        "1": 14,
+        "2": 15,
+        "3": 1
+      },
+      "DCG@5": 6.8969,
+      "IDCG@5": 6.8969,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+          "nama": "Gedung Bale Bengong Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedung_Pecanangan_Museum_Le_Mayeur",
+          "nama": "Gedung Pecanangan Museum Le Mayeur",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Kapal_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Kapal Taman Ujung Sukasada",
+      "n_graded": 17,
+      "grade_dist": {
+        "1": 14,
+        "2": 3
+      },
+      "DCG@5": 5.0794,
+      "IDCG@5": 5.0794,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.65,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.65,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Warak_Taman_Ujung_Sukasada",
+          "nama": "Bale Warak Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.6,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+          "nama": "Gedung Bale Bengong Museum Le Mayeur",
+          "sim_score": 0.6,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Kulkul_Museum_Bali",
+      "query_nama": "Bale Kulkul Museum Bali",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 10,
+        "3": 8
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Balai_Bengong_Museum_Bali",
+          "nama": "Balai Bengong Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Lunjuk_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Lunjuk Taman Ujung Sukasada",
+      "n_graded": 30,
+      "grade_dist": {
+        "1": 26,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+          "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 0.55,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Bale_Warak_Taman_Ujung_Sukasada",
+      "query_nama": "Bale Warak Taman Ujung Sukasada",
+      "n_graded": 6,
+      "grade_dist": {
+        "1": 5,
+        "2": 1
+      },
+      "DCG@5": 3.9485,
+      "IDCG@5": 3.9485,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bale_Kapal_Taman_Ujung_Sukasada",
+          "nama": "Bale Kapal Taman Ujung Sukasada",
+          "sim_score": 0.6,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.5,
+          "grade": 1,
+          "dcg_contrib": 0.6309
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.5,
+          "grade": 1,
+          "dcg_contrib": 0.5
+        },
+        {
+          "rank": 4,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.5,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Lunjuk_Taman_Ujung_Sukasada",
+          "nama": "Bale Lunjuk Taman Ujung Sukasada",
+          "sim_score": 0.5,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Batalyon_Zeni_Tempur_18",
+      "query_nama": "Batalyon Zeni Tempur 18",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 4,
+        "2": 1,
+        "3": 10
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jangkar_Kuno_Bunutan",
+          "nama": "Jangkar Kuno Bunutan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Beji_Pemandian_Museum_Bali",
+      "query_nama": "Beji Pemandian Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Bendungan_Pesagi",
+      "query_nama": "Bendungan Pesagi",
+      "n_graded": 21,
+      "grade_dist": {
+        "1": 12,
+        "2": 3,
+        "3": 6
+      },
+      "DCG@5": 7.2103,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.8152,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Gedong_Kirtya",
+          "nama": "Gapura Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Bunker_II_Desa_Celagilan",
+      "query_nama": "Bunker II Desa Celagilan",
+      "n_graded": 67,
+      "grade_dist": {
+        "1": 20,
+        "2": 4,
+        "3": 38,
+        "4": 5
+      },
+      "DCG@5": 10.1588,
+      "IDCG@5": 11.7938,
+      "NDCG@5": 0.8614,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_III-XIII_Banjar_Koripan",
+          "nama": "Goa III-XIII Banjar Koripan",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_II_Banjar_Koripan",
+          "nama": "Goa II Banjar Koripan",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Bunker_I_Desa_Celagilan",
+          "nama": "Bunker I Desa Celagilan",
+          "sim_score": 0.7,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Bunker_I_Desa_Celagilan",
+      "query_nama": "Bunker I Desa Celagilan",
+      "n_graded": 49,
+      "grade_dist": {
+        "1": 5,
+        "2": 39,
+        "3": 4,
+        "4": 1
+      },
+      "DCG@5": 8.4407,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.8573,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.7,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Terowongan_Sangketan",
+          "nama": "Terowongan Sangketan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Goa_III-XIII_Banjar_Koripan",
+          "nama": "Goa III-XIII Banjar Koripan",
+          "sim_score": 0.65,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_II_Banjar_Koripan",
+          "nama": "Goa II Banjar Koripan",
+          "sim_score": 0.65,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.5667,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Dam_Bindu",
+      "query_nama": "Dam Bindu",
+      "n_graded": 22,
+      "grade_dist": {
+        "1": 12,
+        "2": 3,
+        "3": 6,
+        "4": 1
+      },
+      "DCG@5": 8.5023,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.8636,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Saluran_Irigasi_Bhet_Gedong",
+          "nama": "Saluran Irigasi Bhet Gedong",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 1.7227
+        },
+        {
+          "rank": 5,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Gedong_Kirtya",
+      "query_nama": "Gapura Gedong Kirtya",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 8,
+        "2": 2,
+        "3": 8,
+        "4": 1
+      },
+      "DCG@5": 9.2144,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.9359,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Pondasi_Bangunan_Tirta_Gangga",
+          "nama": "Pondasi Bangunan Tirta Gangga",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Gedung_Karangasem_Museum_Bali",
+      "query_nama": "Gapura Gedung Karangasem Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Halaman_Buleleng_Museum_Bali",
+      "query_nama": "Gapura Halaman Buleleng Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Halaman_Tabanan_Museum_Bali",
+      "query_nama": "Gapura Halaman Tabanan Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+      "query_nama": "Gapura Halaman Tengah Kanan Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Gapura_Halaman_Tengah_Museum_Bali",
+      "query_nama": "Gapura Halaman Tengah Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Gardu_Listrik_Diponegoro",
+      "query_nama": "Gardu Listrik Diponegoro",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 1,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 10.7719,
+      "IDCG@5": 10.7719,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gardu_Listrik_Surapati",
+          "nama": "Gardu Listrik Surapati",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gardu_Listrik_Gajah_Mada",
+          "nama": "Gardu Listrik Gajah Mada",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+          "nama": "Rumah Dinas European Lager School K W Wolterng",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Gardu_Listrik_Gajah_Mada",
+      "query_nama": "Gardu Listrik Gajah Mada",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 23,
+        "2": 2,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.1588,
+      "IDCG@5": 11.1588,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+          "nama": "Rumah Dinas European Lager School K W Wolterng",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gardu_Listrik_Surapati",
+          "nama": "Gardu Listrik Surapati",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kamar_Bola_Singaraja",
+          "nama": "Kamar Bola Singaraja",
+          "sim_score": 0.7667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gardu_Listrik_Surapati",
+      "query_nama": "Gardu Listrik Surapati",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 1,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 10.7719,
+      "IDCG@5": 10.7719,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gardu_Listrik_Gajah_Mada",
+          "nama": "Gardu Listrik Gajah Mada",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+          "nama": "Rumah Dinas European Lager School K W Wolterng",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Gedong_Cina_Puri_Kelodan",
+      "query_nama": "Gedong Cina Puri Kelodan",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 13,
+        "2": 10,
+        "3": 4,
+        "4": 2
+      },
+      "DCG@5": 9.1588,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.8742,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kamar_Bola_Singaraja",
+          "nama": "Kamar Bola Singaraja",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gedong_Kirtya",
+      "query_nama": "Gedong Kirtya",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 14,
+        "2": 2,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Museum_Bali",
+          "nama": "Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Le_Mayeur",
+          "nama": "Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Kelodan_Karangasem",
+          "nama": "Puri Kelodan Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+      "query_nama": "Gedung Bale Bengong Museum Le Mayeur",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 17,
+        "2": 10,
+        "3": 2
+      },
+      "DCG@5": 7.5278,
+      "IDCG@5": 7.5278,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Pecanangan_Museum_Le_Mayeur",
+          "nama": "Gedung Pecanangan Museum Le Mayeur",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Buleleng_Museum_Bali",
+      "query_nama": "Gedung Buleleng Museum Bali",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 22,
+        "3": 4,
+        "5": 2
+      },
+      "DCG@5": 12.1072,
+      "IDCG@5": 12.1072,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Karangasem_Museum_Bali",
+          "nama": "Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Tabanan_Museum_Bali",
+          "nama": "Gedung Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+          "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Karangasem_Museum_Bali",
+      "query_nama": "Gedung Karangasem Museum Bali",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 22,
+        "3": 4,
+        "5": 2
+      },
+      "DCG@5": 12.1072,
+      "IDCG@5": 12.1072,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Buleleng_Museum_Bali",
+          "nama": "Gedung Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Tabanan_Museum_Bali",
+          "nama": "Gedung Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+          "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+      "query_nama": "Gedung Pameran Utama Museum Le Mayeur",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 13,
+        "2": 8,
+        "3": 6,
+        "4": 2
+      },
+      "DCG@5": 9.1588,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.8742,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kamar_Bola_Singaraja",
+          "nama": "Kamar Bola Singaraja",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Pecanangan_Museum_Le_Mayeur",
+      "query_nama": "Gedung Pecanangan Museum Le Mayeur",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 17,
+        "2": 10,
+        "3": 2
+      },
+      "DCG@5": 7.5278,
+      "IDCG@5": 7.5278,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+          "nama": "Gedung Bale Bengong Museum Le Mayeur",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Bale_Gili_Taman_Ujung_Sukasada",
+          "nama": "Bale Gili Taman Ujung Sukasada",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+          "nama": "Bale Kambang Taman Ujung Sukasada",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+      "query_nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 17,
+        "2": 8,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "DCG@5": 11.0895,
+      "IDCG@5": 11.0895,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Gedung_Tabanan_Museum_Bali",
+      "query_nama": "Gedung Tabanan Museum Bali",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 22,
+        "3": 4,
+        "5": 2
+      },
+      "DCG@5": 12.1072,
+      "IDCG@5": 12.1072,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Buleleng_Museum_Bali",
+          "nama": "Gedung Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Karangasem_Museum_Bali",
+          "nama": "Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+          "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+      "query_nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+      "n_graded": 53,
+      "grade_dist": {
+        "1": 40,
+        "2": 6,
+        "3": 7
+      },
+      "DCG@5": 6.2838,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.7104,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Gardu_Listrik_Gajah_Mada",
+          "nama": "Gardu Listrik Gajah Mada",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Gardu_Listrik_Surapati",
+          "nama": "Gardu Listrik Surapati",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+          "nama": "Rumah Dinas European Lager School K W Wolterng",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Gereja_PNIEL_Blimbingsari",
+      "query_nama": "Gereja PNIEL Blimbingsari",
+      "n_graded": 52,
+      "grade_dist": {
+        "1": 35,
+        "2": 10,
+        "3": 4,
+        "4": 3
+      },
+      "DCG@5": 10.1588,
+      "IDCG@5": 10.9763,
+      "NDCG@5": 0.9255,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Tirta_Gangga",
+          "nama": "Tirta Gangga",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_III-XIII_Banjar_Koripan",
+      "query_nama": "Goa III-XIII Banjar Koripan",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 3,
+        "2": 1,
+        "3": 12,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.4763,
+      "IDCG@5": 11.9763,
+      "NDCG@5": 0.9583,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_II_Banjar_Koripan",
+          "nama": "Goa II Banjar Koripan",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_I_Banjar_Koripan",
+          "nama": "Goa I Banjar Koripan",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_II_Banjar_Koripan",
+      "query_nama": "Goa II Banjar Koripan",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 3,
+        "2": 1,
+        "3": 12,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.4763,
+      "IDCG@5": 11.9763,
+      "NDCG@5": 0.9583,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_III-XIII_Banjar_Koripan",
+          "nama": "Goa III-XIII Banjar Koripan",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_I_Banjar_Koripan",
+          "nama": "Goa I Banjar Koripan",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_I_Banjar_Koripan",
+      "query_nama": "Goa I Banjar Koripan",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 2,
+        "3": 12,
+        "4": 2
+      },
+      "DCG@5": 10.4763,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_III-XIII_Banjar_Koripan",
+          "nama": "Goa III-XIII Banjar Koripan",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_II_Banjar_Koripan",
+          "nama": "Goa II Banjar Koripan",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_1a_Banjar_Kangin",
+      "query_nama": "Goa Jepang 1a Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2c_Banjar_Kangin",
+          "nama": "Goa Jepang 2c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_1b_Banjar_Kangin",
+      "query_nama": "Goa Jepang 1b Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2c_Banjar_Kangin",
+          "nama": "Goa Jepang 2c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_1c_Banjar_Kangin",
+      "query_nama": "Goa Jepang 1c Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2c_Banjar_Kangin",
+          "nama": "Goa Jepang 2c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_2a_Banjar_Kangin",
+      "query_nama": "Goa Jepang 2a Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2c_Banjar_Kangin",
+          "nama": "Goa Jepang 2c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_2b_Banjar_Kangin",
+      "query_nama": "Goa Jepang 2b Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2c_Banjar_Kangin",
+          "nama": "Goa Jepang 2c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_2c_Banjar_Kangin",
+      "query_nama": "Goa Jepang 2c Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_3a_Banjar_Kangin",
+      "query_nama": "Goa Jepang 3a Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_3b_Banjar_Kangin",
+      "query_nama": "Goa Jepang 3b Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_3c_Banjar_Kangin",
+      "query_nama": "Goa Jepang 3c Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 1,
+        "3": 5,
+        "4": 2,
+        "5": 8
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2b_Banjar_Kangin",
+          "nama": "Goa Jepang 2b Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_Banjar_Kangin",
+      "query_nama": "Goa Jepang Banjar Kangin",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 4,
+        "2": 1,
+        "3": 10
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jangkar_Kuno_Bunutan",
+          "nama": "Jangkar Kuno Bunutan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_Banjar_Koripan",
+      "query_nama": "Goa Jepang Banjar Koripan",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 4,
+        "2": 1,
+        "3": 10
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jangkar_Kuno_Bunutan",
+          "nama": "Jangkar Kuno Bunutan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_II_Desa_Suana",
+      "query_nama": "Goa Jepang II Desa Suana",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 3,
+        "2": 1,
+        "3": 9,
+        "4": 2
+      },
+      "DCG@5": 9.8454,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.9398,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jangkar_Kuno_Bunutan",
+          "nama": "Jangkar Kuno Bunutan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Jepang_I_Desa_Suana",
+      "query_nama": "Goa Jepang I Desa Suana",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 3,
+        "2": 1,
+        "3": 9,
+        "4": 2
+      },
+      "DCG@5": 9.8454,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.9398,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jangkar_Kuno_Bunutan",
+          "nama": "Jangkar Kuno Bunutan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Goa_Kepiting",
+      "query_nama": "Goa Kepiting",
+      "n_graded": 36,
+      "grade_dist": {
+        "1": 33,
+        "2": 3
+      },
+      "DCG@5": 5.0794,
+      "IDCG@5": 5.0794,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+      "query_nama": "Gudang Alat Batalyon Zeni Tempur 18",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Aula_Batalyon_Zeni_Tempur_18",
+          "nama": "Aula Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+          "nama": "Ruang Staf Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+      "query_nama": "Halaman Bertingkat Taman Ujung Sukasada",
+      "n_graded": 30,
+      "grade_dist": {
+        "1": 20,
+        "2": 4,
+        "3": 6
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Buleleng_Museum_Bali",
+          "nama": "Gedung Buleleng Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Karangasem_Museum_Bali",
+          "nama": "Gedung Karangasem Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedung_Tabanan_Museum_Bali",
+          "nama": "Gedung Tabanan Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Hotel_Inna_Bali_Heritage",
+      "query_nama": "Hotel Inna Bali Heritage",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 15,
+        "2": 1,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Museum_Bali",
+          "nama": "Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Le_Mayeur",
+          "nama": "Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Kelodan_Karangasem",
+          "nama": "Puri Kelodan Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Jangkar_Kuno_Bunutan",
+      "query_nama": "Jangkar Kuno Bunutan",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 4,
+        "2": 1,
+        "3": 10
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Jembatan_Gantung_Blahbatuh",
+      "query_nama": "Jembatan Gantung Blahbatuh",
+      "n_graded": 13,
+      "grade_dist": {
+        "2": 13
+      },
+      "DCG@5": 5.8969,
+      "IDCG@5": 5.8969,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Jembatan_Gantung_Sukawati",
+          "nama": "Jembatan Gantung Sukawati",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "SD_Negeri_1_Kawan",
+          "nama": "SD Negeri 1 Kawan",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Jembatan_Gantung_Sukawati",
+      "query_nama": "Jembatan Gantung Sukawati",
+      "n_graded": 14,
+      "grade_dist": {
+        "1": 1,
+        "2": 11,
+        "3": 2
+      },
+      "DCG@5": 6.8969,
+      "IDCG@5": 7.5278,
+      "NDCG@5": 0.9162,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "SD_Negeri_1_Sukawati",
+          "nama": "SD Negeri 1 Sukawati",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Jembatan_Gantung_Blahbatuh",
+          "nama": "Jembatan Gantung Blahbatuh",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.7,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Jembatan_Kolonial_Kampung_Tinggi",
+      "query_nama": "Jembatan Kolonial Kampung Tinggi",
+      "n_graded": 21,
+      "grade_dist": {
+        "1": 12,
+        "2": 3,
+        "3": 5,
+        "4": 1
+      },
+      "DCG@5": 8.5023,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.8636,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Sumur_Tua_Goa_Jepang_Desa_Lembongan",
+          "nama": "Sumur Tua Goa Jepang Desa Lembongan",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 1.7227
+        },
+        {
+          "rank": 5,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Kamar_Bola_Singaraja",
+      "query_nama": "Kamar Bola Singaraja",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 11,
+        "2": 12,
+        "3": 4,
+        "4": 2
+      },
+      "DCG@5": 9.1588,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.8742,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Kampus_STKIP_Singaraja",
+      "query_nama": "Kampus STKIP Singaraja",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 22,
+        "2": 3,
+        "3": 3
+      },
+      "DCG@5": 7.2103,
+      "IDCG@5": 8.0278,
+      "NDCG@5": 0.8982,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Kantor_Bupati_Buleleng",
+      "query_nama": "Kantor Bupati Buleleng",
+      "n_graded": 52,
+      "grade_dist": {
+        "1": 36,
+        "2": 12,
+        "3": 2,
+        "4": 2
+      },
+      "DCG@5": 9.1588,
+      "IDCG@5": 10.0895,
+      "NDCG@5": 0.9078,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+          "nama": "Gedung Pameran Utama Museum Le Mayeur",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kamar_Bola_Singaraja",
+          "nama": "Kamar Bola Singaraja",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+      "query_nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Aula_Batalyon_Zeni_Tempur_18",
+          "nama": "Aula Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+          "nama": "Gudang Alat Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+          "nama": "Ruang Staf Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Kantor_Pelabuhan_Duana",
+      "query_nama": "Kantor Pelabuhan Duana",
+      "n_graded": 52,
+      "grade_dist": {
+        "1": 36,
+        "2": 10,
+        "3": 4,
+        "4": 1,
+        "5": 1
+      },
+      "DCG@5": 11.0895,
+      "IDCG@5": 11.4763,
+      "NDCG@5": 0.9663,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Cina_Puri_Kelodan",
+          "nama": "Gedong Cina Puri Kelodan",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+      "query_nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Aula_Batalyon_Zeni_Tempur_18",
+          "nama": "Aula Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+          "nama": "Gudang Alat Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+          "nama": "Ruang Staf Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Kelenteng_Ling_Gwan_Kiong",
+      "query_nama": "Kelenteng Ling Gwan Kiong",
+      "n_graded": 52,
+      "grade_dist": {
+        "1": 34,
+        "2": 9,
+        "3": 6,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.9763,
+      "IDCG@5": 11.9763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Tirta_Gangga",
+          "nama": "Tirta Gangga",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Kelenteng_Seng_Hong_Bio",
+      "query_nama": "Kelenteng Seng Hong Bio",
+      "n_graded": 52,
+      "grade_dist": {
+        "1": 34,
+        "2": 9,
+        "3": 6,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.9763,
+      "IDCG@5": 11.9763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Tirta_Gangga",
+          "nama": "Tirta Gangga",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+          "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 0.875,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Kolam_Pancuran_Goa_Jepang_Banjar_Kangin",
+      "query_nama": "Kolam Pancuran Goa Jepang Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 2,
+        "3": 4,
+        "4": 9,
+        "5": 1
+      },
+      "DCG@5": 12.7938,
+      "IDCG@5": 12.7938,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Pemandian_Goa_Jepang_Banjar_Kangin",
+          "nama": "Pemandian Goa Jepang Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 1.7227
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 1.5474
+        }
+      ]
+    },
+    {
+      "query_id": "Kompleks_Bangunan_Kolonial_Jalan_Erlangga_Singaraja",
+      "query_nama": "Kompleks Bangunan Kolonial Jalan Erlangga Singaraja",
+      "n_graded": 36,
+      "grade_dist": {
+        "1": 15,
+        "2": 2,
+        "3": 17,
+        "4": 2
+      },
+      "DCG@5": 10.4763,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Imam_Bonjol_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Imam Bonjol Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Surapati_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Surapati Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Kompleks_Bangunan_Kolonial_Jalan_Imam_Bonjol_Singaraja",
+      "query_nama": "Kompleks Bangunan Kolonial Jalan Imam Bonjol Singaraja",
+      "n_graded": 36,
+      "grade_dist": {
+        "1": 15,
+        "2": 2,
+        "3": 17,
+        "4": 2
+      },
+      "DCG@5": 10.4763,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Erlangga_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Erlangga Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Surapati_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Surapati Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Kompleks_Bangunan_Kolonial_Jalan_Surapati_Singaraja",
+      "query_nama": "Kompleks Bangunan Kolonial Jalan Surapati Singaraja",
+      "n_graded": 36,
+      "grade_dist": {
+        "1": 15,
+        "2": 2,
+        "3": 17,
+        "4": 2
+      },
+      "DCG@5": 10.4763,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Erlangga_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Erlangga Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kompleks_Bangunan_Kolonial_Jalan_Imam_Bonjol_Singaraja",
+          "nama": "Kompleks Bangunan Kolonial Jalan Imam Bonjol Singaraja",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Masjid_Keramat",
+      "query_nama": "Masjid Keramat",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 21,
+        "3": 7
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Museum_Bali",
+      "query_nama": "Museum Bali",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 15,
+        "2": 1,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Le_Mayeur",
+          "nama": "Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Kelodan_Karangasem",
+          "nama": "Puri Kelodan Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Museum_Le_Mayeur",
+      "query_nama": "Museum Le Mayeur",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 15,
+        "2": 1,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Bali",
+          "nama": "Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Kelodan_Karangasem",
+          "nama": "Puri Kelodan Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Pemandian_Goa_Jepang_Banjar_Kangin",
+      "query_nama": "Pemandian Goa Jepang Banjar Kangin",
+      "n_graded": 18,
+      "grade_dist": {
+        "1": 2,
+        "2": 2,
+        "3": 4,
+        "4": 9,
+        "5": 1
+      },
+      "DCG@5": 12.7938,
+      "IDCG@5": 12.7938,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Kolam_Pancuran_Goa_Jepang_Banjar_Kangin",
+          "nama": "Kolam Pancuran Goa Jepang Banjar Kangin",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 1.7227
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 1.5474
+        }
+      ]
+    },
+    {
+      "query_id": "Pondasi_Bangunan_Tirta_Gangga",
+      "query_nama": "Pondasi Bangunan Tirta Gangga",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 8,
+        "2": 2,
+        "3": 8,
+        "4": 1
+      },
+      "DCG@5": 9.2144,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.9359,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gapura_Gedong_Kirtya",
+          "nama": "Gapura Gedong Kirtya",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Puri_Gede_Karangasem",
+      "query_nama": "Puri Gede Karangasem",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 20,
+        "4": 1
+      },
+      "DCG@5": 9.8454,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Puri_Kelodan_Karangasem",
+          "nama": "Puri Kelodan Karangasem",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Puri_Kelodan_Karangasem",
+      "query_nama": "Puri Kelodan Karangasem",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 10,
+        "2": 1,
+        "3": 17,
+        "4": 1
+      },
+      "DCG@5": 9.8454,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.85,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+      "query_nama": "Ruang Staf Batalyon Zeni Tempur 18",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 24,
+        "2": 4
+      },
+      "DCG@5": 5.5101,
+      "IDCG@5": 5.5101,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Aula_Batalyon_Zeni_Tempur_18",
+          "nama": "Aula Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+          "nama": "Gudang Alat Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+          "nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+          "sim_score": 0.4,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+          "nama": "Bale Bundar Taman Ujung Sukasada",
+          "sim_score": 0.35,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Rumah_Adat_Kampung_Bugis",
+      "query_nama": "Rumah Adat Kampung Bugis",
+      "n_graded": 36,
+      "grade_dist": {
+        "1": 13,
+        "2": 4,
+        "3": 19
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+      "query_nama": "Rumah Dinas European Lager School K W Wolterng",
+      "n_graded": 28,
+      "grade_dist": {
+        "1": 23,
+        "2": 2,
+        "4": 2,
+        "5": 1
+      },
+      "DCG@5": 11.1588,
+      "IDCG@5": 11.1588,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gardu_Listrik_Gajah_Mada",
+          "nama": "Gardu Listrik Gajah Mada",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gardu_Listrik_Diponegoro",
+          "nama": "Gardu Listrik Diponegoro",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Gardu_Listrik_Surapati",
+          "nama": "Gardu Listrik Surapati",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+          "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+          "sim_score": 0.825,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kamar_Bola_Singaraja",
+          "nama": "Kamar Bola Singaraja",
+          "sim_score": 0.7667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Rumah_Kediaman_Alm_Mr_I_Gusti_Ketut_Pudja",
+      "query_nama": "Rumah Kediaman Alm Mr I Gusti Ketut Pudja",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 15,
+        "2": 1,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Bali",
+          "nama": "Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Museum_Le_Mayeur",
+          "nama": "Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "SD_Negeri_1_Kawan",
+      "query_nama": "SD Negeri 1 Kawan",
+      "n_graded": 31,
+      "grade_dist": {
+        "1": 23,
+        "2": 3,
+        "3": 5
+      },
+      "DCG@5": 7.2103,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.8152,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "SD_Negeri_1_Sukawati",
+          "nama": "SD Negeri 1 Sukawati",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Tukad_Bindu",
+          "nama": "Tukad Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "SD_Negeri_1_Sukawati",
+      "query_nama": "SD Negeri 1 Sukawati",
+      "n_graded": 31,
+      "grade_dist": {
+        "1": 23,
+        "2": 2,
+        "3": 6
+      },
+      "DCG@5": 8.0717,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.9125,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "SD_Negeri_1_Kawan",
+          "nama": "SD Negeri 1 Kawan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Tukad_Bindu",
+          "nama": "Tukad Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Jembatan_Gantung_Sukawati",
+          "nama": "Jembatan Gantung Sukawati",
+          "sim_score": 0.75,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "SD_Negeri_Nomor_1_Dauh_Peken",
+      "query_nama": "SD Negeri Nomor 1 Dauh Peken",
+      "n_graded": 31,
+      "grade_dist": {
+        "1": 23,
+        "2": 3,
+        "3": 5
+      },
+      "DCG@5": 7.2103,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.8152,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "SD_Negeri_1_Kawan",
+          "nama": "SD Negeri 1 Kawan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "SD_Negeri_1_Sukawati",
+          "nama": "SD Negeri 1 Sukawati",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Tukad_Bindu",
+          "nama": "Tukad Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "SMP_Negeri_1_Singaraja",
+      "query_nama": "SMP Negeri 1 Singaraja",
+      "n_graded": 15,
+      "grade_dist": {
+        "1": 12,
+        "2": 1,
+        "3": 2
+      },
+      "DCG@5": 2.9485,
+      "IDCG@5": 6.7103,
+      "NDCG@5": 0.4394,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Batalyon_Zeni_Tempur_18",
+          "nama": "Batalyon Zeni Tempur 18",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_Banjar_Kangin",
+          "nama": "Goa Jepang Banjar Kangin",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.6309
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_Banjar_Koripan",
+          "nama": "Goa Jepang Banjar Koripan",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_II_Desa_Suana",
+          "nama": "Goa Jepang II Desa Suana",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_I_Desa_Suana",
+          "nama": "Goa Jepang I Desa Suana",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Saluran_Irigasi_Bhet_Gedong",
+      "query_nama": "Saluran Irigasi Bhet Gedong",
+      "n_graded": 69,
+      "grade_dist": {
+        "1": 51,
+        "2": 6,
+        "3": 10,
+        "4": 2
+      },
+      "DCG@5": 8.6706,
+      "IDCG@5": 10.4763,
+      "NDCG@5": 0.8276,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Goa_III-XIII_Banjar_Koripan",
+          "nama": "Goa III-XIII Banjar Koripan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 1.0
+        },
+        {
+          "rank": 4,
+          "id": "Goa_II_Banjar_Koripan",
+          "nama": "Goa II Banjar Koripan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Saluran_Irigasi_Subak_Uma_Desa",
+          "nama": "Saluran Irigasi Subak Uma Desa",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 1.5474
+        }
+      ]
+    },
+    {
+      "query_id": "Saluran_Irigasi_Subak_Uma_Desa",
+      "query_nama": "Saluran Irigasi Subak Uma Desa",
+      "n_graded": 68,
+      "grade_dist": {
+        "1": 53,
+        "2": 4,
+        "3": 10,
+        "4": 1
+      },
+      "DCG@5": 8.4763,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 0.8609,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Goa_I_Banjar_Koripan",
+          "nama": "Goa I Banjar Koripan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Saluran_Irigasi_Bhet_Gedong",
+          "nama": "Saluran Irigasi Bhet Gedong",
+          "sim_score": 0.65,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+      "query_nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+      "n_graded": 21,
+      "grade_dist": {
+        "1": 10,
+        "2": 5,
+        "3": 6
+      },
+      "DCG@5": 7.2144,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.8156,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gapura_Gedong_Kirtya",
+          "nama": "Gapura Gedong Kirtya",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Pondasi_Bangunan_Tirta_Gangga",
+          "nama": "Pondasi Bangunan Tirta Gangga",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 1.2619
+        },
+        {
+          "rank": 3,
+          "id": "Bendungan_Pesagi",
+          "nama": "Bendungan Pesagi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Sumur_Tua_Goa_Jepang_Desa_Lembongan",
+      "query_nama": "Sumur Tua Goa Jepang Desa Lembongan",
+      "n_graded": 35,
+      "grade_dist": {
+        "1": 15,
+        "2": 5,
+        "3": 14,
+        "4": 1
+      },
+      "DCG@5": 9.8454,
+      "IDCG@5": 9.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Jembatan_Kolonial_Kampung_Tinggi",
+          "nama": "Jembatan Kolonial Kampung Tinggi",
+          "sim_score": 0.75,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Goa_Jepang_1a_Banjar_Kangin",
+          "nama": "Goa Jepang 1a Banjar Kangin",
+          "sim_score": 0.7167,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Goa_Jepang_1b_Banjar_Kangin",
+          "nama": "Goa Jepang 1b Banjar Kangin",
+          "sim_score": 0.7167,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Goa_Jepang_1c_Banjar_Kangin",
+          "nama": "Goa Jepang 1c Banjar Kangin",
+          "sim_score": 0.7167,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Goa_Jepang_2a_Banjar_Kangin",
+          "nama": "Goa Jepang 2a Banjar Kangin",
+          "sim_score": 0.7167,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Taman_Beji_Museum_Bali",
+      "query_nama": "Taman Beji Museum Bali",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 7,
+        "2": 1,
+        "3": 5,
+        "5": 6
+      },
+      "DCG@5": 14.7423,
+      "IDCG@5": 14.7423,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Beji_Pemandian_Museum_Bali",
+          "nama": "Beji Pemandian Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 5.0
+        },
+        {
+          "rank": 2,
+          "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+          "nama": "Gapura Gedung Karangasem Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 3.1546
+        },
+        {
+          "rank": 3,
+          "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+          "nama": "Gapura Halaman Buleleng Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.5
+        },
+        {
+          "rank": 4,
+          "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+          "nama": "Gapura Halaman Tabanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 2.1534
+        },
+        {
+          "rank": 5,
+          "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+          "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+          "sim_score": 1.0,
+          "grade": 5,
+          "dcg_contrib": 1.9343
+        }
+      ]
+    },
+    {
+      "query_id": "Taman_Ujung_Sukasada",
+      "query_nama": "Taman Ujung Sukasada",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 15,
+        "2": 1,
+        "3": 13
+      },
+      "DCG@5": 8.8454,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 1.0,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Museum_Bali",
+          "nama": "Museum Bali",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Museum_Le_Mayeur",
+          "nama": "Museum Le Mayeur",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Puri_Gede_Karangasem",
+          "nama": "Puri Gede Karangasem",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.1606
+        }
+      ]
+    },
+    {
+      "query_id": "Terowongan_Sangketan",
+      "query_nama": "Terowongan Sangketan",
+      "n_graded": 19,
+      "grade_dist": {
+        "1": 4,
+        "2": 12,
+        "3": 3
+      },
+      "DCG@5": 7.0717,
+      "IDCG@5": 8.0278,
+      "NDCG@5": 0.8809,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Bunker_I_Desa_Celagilan",
+          "nama": "Bunker I Desa Celagilan",
+          "sim_score": 0.6667,
+          "grade": 2,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 2,
+          "id": "Dam_Bindu",
+          "nama": "Dam Bindu",
+          "sim_score": 0.65,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "Saluran_Irigasi_Bhet_Gedong",
+          "nama": "Saluran Irigasi Bhet Gedong",
+          "sim_score": 0.65,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Jembatan_Gantung_Sukawati",
+          "nama": "Jembatan Gantung Sukawati",
+          "sim_score": 0.6,
+          "grade": 3,
+          "dcg_contrib": 1.292
+        },
+        {
+          "rank": 5,
+          "id": "Bunker_II_Desa_Celagilan",
+          "nama": "Bunker II Desa Celagilan",
+          "sim_score": 0.5667,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    },
+    {
+      "query_id": "Tirta_Gangga",
+      "query_nama": "Tirta Gangga",
+      "n_graded": 29,
+      "grade_dist": {
+        "1": 8,
+        "2": 3,
+        "3": 15,
+        "4": 3
+      },
+      "DCG@5": 10.1588,
+      "IDCG@5": 10.9763,
+      "NDCG@5": 0.9255,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "Gereja_PNIEL_Blimbingsari",
+          "nama": "Gereja PNIEL Blimbingsari",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 4.0
+        },
+        {
+          "rank": 2,
+          "id": "Kelenteng_Ling_Gwan_Kiong",
+          "nama": "Kelenteng Ling Gwan Kiong",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.5237
+        },
+        {
+          "rank": 3,
+          "id": "Kelenteng_Seng_Hong_Bio",
+          "nama": "Kelenteng Seng Hong Bio",
+          "sim_score": 0.95,
+          "grade": 4,
+          "dcg_contrib": 2.0
+        },
+        {
+          "rank": 4,
+          "id": "Kantor_Bupati_Buleleng",
+          "nama": "Kantor Bupati Buleleng",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.8614
+        },
+        {
+          "rank": 5,
+          "id": "Kantor_Pelabuhan_Duana",
+          "nama": "Kantor Pelabuhan Duana",
+          "sim_score": 0.8667,
+          "grade": 2,
+          "dcg_contrib": 0.7737
+        }
+      ]
+    },
+    {
+      "query_id": "Tukad_Bindu",
+      "query_nama": "Tukad Bindu",
+      "n_graded": 31,
+      "grade_dist": {
+        "1": 23,
+        "2": 3,
+        "3": 5
+      },
+      "DCG@5": 7.2103,
+      "IDCG@5": 8.8454,
+      "NDCG@5": 0.8152,
+      "top_5": [
+        {
+          "rank": 1,
+          "id": "SD_Negeri_1_Kawan",
+          "nama": "SD Negeri 1 Kawan",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 3.0
+        },
+        {
+          "rank": 2,
+          "id": "SD_Negeri_1_Sukawati",
+          "nama": "SD Negeri 1 Sukawati",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.8928
+        },
+        {
+          "rank": 3,
+          "id": "SD_Negeri_Nomor_1_Dauh_Peken",
+          "nama": "SD Negeri Nomor 1 Dauh Peken",
+          "sim_score": 0.8,
+          "grade": 3,
+          "dcg_contrib": 1.5
+        },
+        {
+          "rank": 4,
+          "id": "Gedong_Kirtya",
+          "nama": "Gedong Kirtya",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.4307
+        },
+        {
+          "rank": 5,
+          "id": "Hotel_Inna_Bali_Heritage",
+          "nama": "Hotel Inna Bali Heritage",
+          "sim_score": 0.7167,
+          "grade": 1,
+          "dcg_contrib": 0.3869
+        }
+      ]
+    }
+  ]
+}

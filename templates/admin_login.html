@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Bali Archief{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen flex items-center justify-center bg-parchment">
+  <div class="w-full max-w-sm bg-cream border border-border rounded-2xl shadow-md p-8">
+
+    <div class="flex items-center gap-3 mb-6">
+      <img src="/static/images/logo.png" class="w-10 h-10 rounded-full"/>
+      <div>
+        <div class="font-display font-bold text-ink text-lg leading-tight">Bali Archief</div>
+        <div class="text-[.68rem] text-muted uppercase tracking-widest">Panel Admin</div>
+      </div>
+    </div>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+      <div class="mb-4 px-3 py-2 rounded-lg text-sm
+        {% if cat == 'error' %}bg-red-50 text-red-700 border border-red-200
+        {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
+        {{ msg }}
+      </div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" class="space-y-4">
+      <div>
+        <label class="block text-[.72rem] font-semibold uppercase tracking-widest text-muted mb-1">Username</label>
+        <input name="username" type="text" required autofocus
+               class="w-full border border-border rounded-lg px-3 py-2 text-sm bg-parchment focus:outline-none focus:border-blue focus:ring-1 focus:ring-blue"/>
+      </div>
+      <div>
+        <label class="block text-[.72rem] font-semibold uppercase tracking-widest text-muted mb-1">Password</label>
+        <input name="password" type="password" required
+               class="w-full border border-border rounded-lg px-3 py-2 text-sm bg-parchment focus:outline-none focus:border-blue focus:ring-1 focus:ring-blue"/>
+      </div>
+      <button type="submit"
+              class="w-full bg-blue text-white font-semibold text-sm py-2.5 rounded-lg hover:bg-blue-700 transition-colors mt-2">
+        Masuk
+      </button>
+    </form>
+
+    <p class="text-[.68rem] text-muted/60 text-center mt-5">
+      Akses terbatas untuk pengelolaan data Bali Archief.
+    </p>
+  </div>
+</div>
+{% endblock %}

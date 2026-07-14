@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Detail · Bali Archief{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>{% endblock %}
+{% block extra_css %}
+#lb{display:none;position:fixed;inset:0;z-index:2000;background:rgba(13,17,23,.93);align-items:center;justify-content:center;}
+#lb.open{display:flex;}
+.msvc-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;}
+.msvc-label{font-size:.65rem;color:#5a5f88;font-weight:500;margin-right:2px;align-self:center;}
+.msvc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#f4f4fa;border:1.5px solid #c8c9e8;text-decoration:none;transition:all .15s;overflow:hidden;flex-shrink:0;}
+.msvc:hover{border-color:#262FB4;transform:translateY(-1px);box-shadow:0 2px 8px rgba(38,47,180,.18);}
+.msvc img{width:24px;height:24px;object-fit:contain;display:block;}
+.msvc-wide{width:auto!important;min-width:36px;padding:0 8px;}
+.msvc-wide img{height:16px!important;width:auto!important;}
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen">
+  <div id="page" class="flex items-center justify-center gap-2 py-24 text-muted">
+    <div class="w-4 h-4 border-2 border-sand border-t-blue rounded-full animate-spin"></div> Memuat…
+  </div>
+</div>
+<div id="lb">
+  <button onclick="closeLB()" class="absolute top-4 right-5 text-white/60 hover:text-white text-3xl cursor-pointer transition-colors">✕</button>
+  <button onclick="lbNav(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xl cursor-pointer">‹</button>
+  <button onclick="lbNav(1)"  class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xl cursor-pointer">›</button>
+  <div class="flex flex-col items-center gap-3 max-w-4xl w-full px-14">
+    <div style="position:relative;display:inline-block">
+      <img id="lb-img" src="" class="max-h-[70vh] max-w-full rounded-xl object-contain"/>
+      <div id="lb-src-overlay" style="display:none;position:absolute;bottom:6px;right:6px;background:rgba(13,17,23,0.6);color:rgba(255,255,255,0.85);font-size:.62rem;padding:3px 8px;border-radius:4px;font-family:Inter,sans-serif;pointer-events:none;backdrop-filter:blur(2px)"></div>
+    </div>
+    <div id="lb-cap" class="text-white/70 text-sm text-center"></div>
+    <div id="lb-thumbs" class="flex gap-2 justify-center flex-wrap"></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const KC={Bangunan:'#A0522D',Situs:'#996515',Struktur:'#36454F',Kawasan:'#8A9A5B'};
+const KB={Bangunan:'#f5ede8',Situs:'#f7f0e0',Struktur:'#eaebec',Kawasan:'#eff3ea'};
+const BALI=L.latLngBounds([-9.0,114.4],[-7.9,115.9]);
+const BIRI='http://www.semanticweb.org/cultural-heritage/BaliColonialEraHeritage.owl#';
+const id=window.location.pathname.split('/').pop();
+const NIMGS=5;
+let lbImgs=[],lbIdx=0;
+let imgSrc={};
+
+// All gallery slots use the placeholder image
+function gallImgs(imgs){return imgs&&imgs.length?imgs:['/static/images/image_not_available.jpg'];}
+
+function openLB(i){lbIdx=i;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';renderLB();}
+function closeLB(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+function lbNav(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;renderLB();}
+function renderLB(){
+  document.getElementById('lb-img').src=lbImgs[lbIdx];
+  const _s=imgSrc[lbImgs[lbIdx]]||'';document.getElementById('lb-src-overlay').style.display=_s?'block':'none';document.getElementById('lb-src-overlay').textContent='Sumber: '+_s;
+  const src=imgSrc[lbImgs[lbIdx]]||'';
+  document.getElementById('lb-cap').innerHTML=`<span>${lbIdx+1} / ${lbImgs.length}</span>${src?'<span class="ml-3 text-white/50 text-xs">Sumber: '+src+'</span>':''}`;
+  document.getElementById('lb-thumbs').innerHTML=lbImgs.map((s,i)=>`<img src="${s}" onclick="lbIdx=${i};renderLB()" class="w-14 h-10 object-cover rounded cursor-pointer transition-opacity ${i===lbIdx?'ring-2 ring-white opacity-100':'opacity-50 hover:opacity-80'}" onerror="this.style.display='none'"/>`).join('');
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='Escape')closeLB();
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+});
+
+const row=(l,v)=>{
+  const val=Array.isArray(v)?v.join(', '):(v||null);
+  return `<div class="flex gap-3 py-[.52rem] border-b border-border/40 last:border-0"><span class="text-[.68rem] font-semibold uppercase tracking-[.07em] text-muted min-w-[120px] pt-[2px] shrink-0">${l}</span><span class="text-[.85rem] text-ink leading-snug flex-1 ${!val?'opacity-40 italic':''}">${val||'—'}</span></div>`;
+};
+
+async function load(){
+  try{
+    const [dR,rR,tR]=await Promise.all([
+      fetch(`/api/peninggalan/${id}`),
+      fetch(`/api/rekomendasi/${id}`),
+      fetch(`/api/relasi/${id}`)
+    ]);
+    if(!dR.ok)throw new Error();
+    const d=await dR.json(),r=await rR.json(),t=await tR.json();
+    document.title=d.nama+' · Bali Archief';
+    lbImgs=gallImgs(d.heritage_images);
+    imgSrc=d.image_sources||{};
+    const k=d.kategori[0]||'Bangunan',col=KC[k]||'#A0522D',bg=KB[k]||'#fdf0f0';
+    const bkg=(txt,cls)=>`<span class="text-[.68rem] font-semibold px-2 py-0.5 rounded ${cls}">${txt}</span>`;
+    const perB=d.periode.map(p=>bkg(p.replace(/_/g,' '),(p==='Kolonial_Belanda')?'bg-blue-pale text-blue':'bg-[#faeae5] text-rust')).join('');
+    const katB=bkg(k,`bg-[${bg}] text-[${col}]`);
+    const konB=d.kondisi.map(c=>bkg(c,'bg-sand/50 text-muted')).join('');
+    const funB=d.fungsi.map(f=>bkg(f.replace(/_/g,' '),'bg-gold-pale text-gold')).join('');
+    const funKiniB=(d.fungsiKini||[]).map(f=>bkg(f.replace(/_/g,' '),'bg-green-100 text-green-700')).join('');
+    const parents=t.parents||[],children=t.children||[];
+
+    // Lucide SVG icons for category (same as Beranda/Rekomendasi)
+    const IC = {
+      building: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
+      landmark: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+      brickWall: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></svg>',
+    };
+    const KI = { Bangunan: IC.building, Situs: IC.landmark, Struktur: IC.brickWall };
+
+    const relasiPanel=(parents.length||children.length)?`
+      <div class="bg-cream rounded-xl border border-border overflow-hidden mb-4">
+        <div class="px-4 py-2.5 border-b border-border bg-parchment flex items-center gap-2">
+          <span class="text-[.68rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1"><i data-lucide="git-fork" class="w-3.5 h-3.5"></i> Objek Terkait</span>
+          <span class="text-[.65rem] text-muted/60">merupakanBagianDari</span>
+        </div>
+        ${parents.length?`<div class="px-4 py-2 border-b border-border/40"><div class="text-[.65rem] font-semibold uppercase tracking-widest text-muted mb-1.5">Bagian dari</div>${parents.map(p=>`<a href="/detail/${p.id}" class="flex items-center gap-2.5 py-2 border-b border-border/30 last:border-0 no-underline hover:bg-blue-pale -mx-4 px-4 transition-colors"><div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background:${KB[p.kategori[0]]||'#f5ede8'};color:${KC[p.kategori[0]]||'#A0522D'}">${KI[p.kategori[0]]||IC.building}</div><div class="flex-1 min-w-0"><div class="text-[.84rem] font-medium text-ink truncate">${p.nama}</div><div class="text-[.7rem] text-muted">${p.kategori.join(', ')||'—'}</div></div><span class="text-muted text-sm">›</span></a>`).join('')}</div>`:''}
+        ${children.length?`<div class="px-4 py-2"><div class="text-[.65rem] font-semibold uppercase tracking-widest text-muted mb-1.5">Memiliki komponen (${children.length})</div>${children.map(c=>`<a href="/detail/${c.id}" class="flex items-center gap-2.5 py-2 border-b border-border/30 last:border-0 no-underline hover:bg-blue-pale -mx-4 px-4 transition-colors"><div class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center" style="background:${KB[c.kategori[0]]||'#f5ede8'};color:${KC[c.kategori[0]]||'#A0522D'}">${KI[c.kategori[0]]||IC.building}</div><div class="flex-1 min-w-0"><div class="text-[.84rem] font-medium text-ink truncate">${c.nama}</div><div class="text-[.7rem] text-muted">${c.kategori.join(', ')||'—'}</div></div><span class="text-muted text-sm">›</span></a>`).join('')}</div>`:''}
+      </div>`:''
+    ;
+
+    const rekomList=r.recommendations.map((rec,i)=>`<a href="/detail/${rec.id}" class="flex items-center gap-2.5 px-4 py-3 border-b border-border/40 last:border-0 hover:bg-blue-pale transition-colors no-underline text-ink"><span class="font-display text-xl font-bold text-border min-w-[18px]">${i+1}</span><div class="flex-1 min-w-0"><div class="text-[.85rem] font-medium truncate">${rec.nama}</div><div class="text-[.7rem] text-muted truncate">${rec.kategori.join(', ')} · ${rec.periode.map(p=>p.replace(/_/g,' ')).join(', ')||'—'}</div></div><span class="font-display font-bold text-blue text-[.95rem] shrink-0">${Math.round(rec.similarity.total*100)}%</span></a>`).join('');
+
+    // Map service icons using actual SVG images
+    const mapSvcs = d.lat ? `<div class="msvc-row flex items-center gap-3 mt-3">
+      <span class="msvc-label text-[.72rem] font-semibold uppercase tracking-widest text-muted">Buka di:</span>
+      <div class="flex items-center gap-2.5">
+        <a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}" target="_blank" class="msvc hover:opacity-75 transition-opacity" title="Google Maps">
+          <img src="/static/images/maps/gmaps.svg" alt="Google Maps" class="h-6 w-auto object-contain" style="height: 24px; width: auto;"/>
+        </a>
+        <a href="https://maps.apple.com/?q=${d.lat},${d.lon}" target="_blank" class="msvc hover:opacity-75 transition-opacity" title="Apple Maps">
+          <img src="/static/images/maps/apple.svg" alt="Apple Maps" class="h-6 w-auto object-contain" style="height: 24px; width: auto;"/>
+        </a>
+        <a href="https://waze.com/ul?ll=${d.lat},${d.lon}&navigate=yes" target="_blank" class="msvc hover:opacity-75 transition-opacity" title="Waze">
+          <img src="/static/images/maps/waze.svg" alt="Waze" class="h-6 w-auto object-contain" style="height: 24px; width: auto;"/>
+        </a>
+        <a href="https://yandex.com/maps/?pt=${d.lon},${d.lat}&z=15" target="_blank" class="msvc hover:opacity-75 transition-opacity" title="Yandex Maps">
+          <img src="/static/images/maps/yandex.svg" alt="Yandex" class="h-6 w-auto object-contain" style="height: 24px; width: auto;"/>
+        </a>
+        <a href="https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=16/${d.lat}/${d.lon}" target="_blank" class="msvc hover:opacity-75 transition-opacity" title="OpenStreetMap">
+          <img src="/static/images/maps/osm.svg" alt="OpenStreetMap" class="h-6 w-auto object-contain" style="height: 24px; width: auto;"/>
+        </a>
+      </div>
+    </div>` : '';
+
+    document.getElementById('page').outerHTML=`
+    <div class="min-h-screen">
+      <div class="relative bg-ink overflow-hidden" style="height:min(340px,55vw)">
+        <img src="${lbImgs[0]}" alt="${d.nama}" class="w-full h-full object-cover opacity-90 cursor-pointer" onclick="openLB(0)" onerror="this.style.background='#1b2294'"/>
+        ${imgSrc[lbImgs[0]]?`<div style="position:absolute;bottom:46px;right:0;background:rgba(13,17,23,0.55);color:rgba(255,255,255,0.82);font-size:.62rem;padding:3px 8px;font-family:Inter,sans-serif;backdrop-filter:blur(2px);border-radius:4px 0 0 4px">Sumber: ${imgSrc[lbImgs[0]]}</div>`:''}
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between flex-wrap gap-2">
+          <div class="flex gap-2">${lbImgs.slice(1,5).map((s,i)=>`<div class="w-14 h-11 md:w-16 md:h-12 rounded-lg overflow-hidden cursor-pointer ring-2 ring-white/30 hover:ring-white transition-all" onclick="openLB(${i+1})"><img src="${s}" class="w-full h-full object-cover" onerror="this.style.background='#5a5f88'"/></div>`).join('')}</div>
+          <button onclick="openLB(0)" class="bg-cream/90 backdrop-blur text-[.73rem] font-semibold text-ink px-3 py-1.5 rounded-lg hover:bg-cream transition-colors cursor-pointer flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Lihat Semua
+          </button>
+        </div>
+        <div class="absolute top-3 left-3"><span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white" style="background:${col}">${k}</span></div>
+      </div>
+      <div class="max-w-5xl mx-auto px-4 md:px-6 py-5 pb-14">
+        <div class="text-[.72rem] text-muted mb-3"><a href="/" class="text-blue hover:underline">Beranda</a> / <a href="/rekomendasi" class="text-blue hover:underline">Rekomendasi</a> / ${d.nama}</div>
+        <h1 class="font-display text-[1.8rem] md:text-[2.2rem] font-bold text-ink leading-tight mb-2">${d.nama}</h1>
+        <div class="flex gap-1.5 flex-wrap mb-6">${katB}${perB}${konB}${funB}${funKiniB}</div>
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-4">
+          <div class="space-y-4">
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Informasi Umum</span></div>
+              <div class="px-4 py-1">
+                ${row('Kategori',d.kategori)}${d.fungsi&&d.fungsi.length?row('Fungsi Lampau',d.fungsi.map(f=>f.replace(/_/g,' '))):''}
+                ${row('Periode',d.periode.map(p=>p.replace(/_/g,' ')))}${row('Kondisi',d.kondisi.map(c=>c.replace(/_/g,' ')))}
+                ${row('Status Pelestarian',(d.status||[]).map(s=>s.replace(/_/g,' ')))}${row('Kabupaten',d.kabupaten)}
+                ${row('Alamat',d.alamat)}${d.namaLain?row('Nama Lain',d.namaLain):''}
+                ${d.tahunPembangunan?row('Tahun Pembangunan',d.tahunPembangunan):''}
+              </div>
+            </div>
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="ruler" class="w-3.5 h-3.5"></i> Atribut Fisik</span></div>
+              <div class="px-4 py-1">${row('Bahan',d.bahan)}${d.fungsiKini&&d.fungsiKini.length?row('Fungsi Kini',d.fungsiKini.map(f=>f.replace(/_/g,' ')).join(', ')):''}${row('Luas',d.luas?d.luas+' m²':null)}${row('Panjang',d.panjang?d.panjang+' m':null)}${row('Lebar',d.lebar?d.lebar+' m':null)}${row('Tinggi',d.tinggi?d.tinggi+' m':null)}${row('Elevasi',d.elevasi?d.elevasi+' mdpl':null)}</div>
+            </div>
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="users" class="w-3.5 h-3.5"></i> Pihak Terkait</span></div>
+              <div class="px-4 py-1">${row('Dibangun oleh',d.dibangunOleh&&d.dibangunOleh.length?d.dibangunOleh.map(v=>v.replace(/_/g,' ')):null)}${row('Dimiliki oleh',d.dimilikiOleh&&d.dimilikiOleh.length?d.dimilikiOleh.map(v=>v.replace(/_/g,' ')):null)}${row('Dikelola oleh',d.dikelolaOleh&&d.dikelolaOleh.length?d.dikelolaOleh.map(v=>v.replace(/_/g,' ')):null)}${row('Bagian dari',d.bagianDari&&d.bagianDari.length?d.bagianDari:null)}</div>
+            </div>
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="link" class="w-3.5 h-3.5"></i> IRI Ontologi</span></div>
+              <div class="px-4 py-3 font-mono text-[.68rem] text-muted break-all bg-parchment">${BIRI}${d.id}</div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Lokasi</span></div>
+              <div class="p-3">
+                ${d.lat?`<div id="det-map" class="rounded-lg overflow-hidden" style="height:190px"></div>
+                <div class="text-[.67rem] text-muted mt-1.5 text-center">${d.lat}, ${d.lon}</div>
+                ${mapSvcs}`:`<div class="flex items-center justify-center h-24 text-muted text-sm bg-parchment rounded-lg border border-dashed border-border">Koordinat tidak tersedia</div>`}
+              </div>
+            </div>
+            ${relasiPanel}
+            <div class="bg-cream rounded-xl border border-border overflow-hidden">
+              <div class="px-4 py-2.5 border-b border-border bg-parchment"><span class="text-[.67rem] font-bold uppercase tracking-[.1em] text-muted flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Rekomendasi Serupa</span></div>
+              ${rekomList}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+    if(d.lat&&d.lon){
+      const m=L.map('det-map',{maxBounds:BALI,maxBoundsViscosity:1.0,minZoom:8,maxZoom:18}).setView([+d.lat,+d.lon],15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);
+      const _mk=L.marker([+d.lat,+d.lon]).addTo(m).bindPopup(`<strong>${d.nama}</strong><br><span style='font-size:.75rem;color:#5a5f88'>${d.alamat||d.kabupaten||''}</span>`);setTimeout(()=>{m.invalidateSize();m.flyTo([+d.lat,+d.lon],15,{duration:0.5});_mk.openPopup();},150);
+    }
+    if(window.lucide)lucide.createIcons();
+  }catch(e){
+    document.getElementById('page').innerHTML=`<div class="flex flex-col items-center py-24 gap-3 text-muted"><span class="text-4xl">🏛</span><p>Peninggalan <code class="bg-sand px-1 rounded">${id}</code> tidak ditemukan.</p><a href="/" class="text-blue hover:underline text-sm">← Kembali</a></div>`;
+  }
+}
+load();
+</script>
+{% endblock %}

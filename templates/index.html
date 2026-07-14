@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% block title %}Beranda · Bali Archief{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>{% endblock %}
+
+{% block content %}
+<div class="pt-14">
+
+  <!-- ── BRANDING HEADER ── -->
+  <div class="bg-blue px-4 md:px-6 py-4 md:py-5">
+    <div class="text-left md:text-center">
+      <div class="font-display text-[1.15rem] md:text-[1.35rem] font-semibold text-white leading-tight mb-1">Dokumentasi dan Digitalisasi Jejak Kolonial Bali</div>
+      <p class="text-[.82rem] md:text-[.88rem] text-white/70 leading-relaxed">Sistem Manajemen Pengetahuan Berbasis Ontologi untuk Dokumentasi Peninggalan Sejarah Masa Kolonial di Provinsi Bali.</p>
+    </div>
+  </div>
+
+  <!-- ── STATS BAR — 3 items, big, centered ── -->
+  <div class="bg-cream border-b border-border px-4 md:px-6 py-5 md:py-6">
+    <div class="max-w-3xl mx-auto grid grid-cols-2 md:grid-cols-3 divide-x divide-border">
+      
+      <div class="text-center px-2 md:px-6 py-2">
+        <div id="s-total" class="font-display text-[2.6rem] md:text-[3.5rem] font-bold text-blue leading-none">—</div>
+        <div class="text-[.65rem] md:text-[.72rem] font-bold uppercase tracking-widest text-ink mt-2">Peninggalan</div>
+        <div class="text-[.6rem] md:text-[.65rem] text-muted mt-0.5">Terdokumentasi</div>
+      </div>
+      
+      <div class="text-center px-2 md:px-6 py-2">
+        <div id="s-map" class="font-display text-[2.6rem] md:text-[3.5rem] font-bold text-blue leading-none">—</div>
+        <div class="text-[.65rem] md:text-[.72rem] font-bold uppercase tracking-widest text-ink mt-2">Peninggalan</div>
+        <div class="text-[.6rem] md:text-[.65rem] text-muted mt-0.5">Dipetakan</div>
+      </div>
+      
+      <div class="hidden md:block text-center px-6 py-2">
+        <div id="s-kab" class="font-display text-[3.5rem] font-bold text-blue leading-none">—</div>
+        <div class="text-[.72rem] font-bold uppercase tracking-widest text-ink mt-2">Kabupaten/Kota</div>
+        <div class="text-[.65rem] text-muted mt-0.5">Se-Bali</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── SUMMARY BANNER ── -->
+  <div class="w-full bg-blue-pale border-b border-blue/15 px-4 md:px-6 py-2.5">
+    <p id="summary-text" class="text-[.8rem] text-blue/75 leading-relaxed">Memuat data…</p>
+  </div>
+
+  <!-- ── MAIN SPLIT: list | map (map hidden on mobile) ── -->
+  <div id="main-split" class="flex flex-col md:flex-row mx-3 md:mx-4 mt-3 mb-4 rounded-xl overflow-hidden border border-border shadow-md2">
+
+    <!-- LIST PANEL — full on mobile, 40% on md+ -->
+    <div class="flex flex-col bg-cream w-full md:w-[40%] md:min-w-[280px] md:border-r border-border" style="height:70vh" id="list-panel">
+      <!-- Controls -->
+      <div class="px-3 pt-3 pb-2.5 border-b border-border shrink-0">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="flex items-center gap-2 bg-parchment border border-border rounded-lg px-3 py-2 flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-muted shrink-0"></i>
+            <input id="list-search" type="search" placeholder="Cari peninggalan…"
+                   class="bg-transparent text-[.82rem] text-ink outline-none w-full placeholder:text-muted font-body"/>
+          </div>
+          <button id="filter-btn" onclick="openFilterModal()" title="Filter"
+                  class="shrink-0 w-9 h-9 rounded-lg border border-border bg-parchment flex items-center justify-center text-muted hover:border-blue hover:text-blue hover:bg-blue-pale transition-all relative">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span id="filter-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 bg-blue text-white text-[.55rem] font-bold rounded-full flex items-center justify-center leading-none"></span>
+          </button>
+        </div>
+
+      </div>
+      <div id="list-meta" class="text-[.68rem] text-muted px-3 py-1.5 bg-sand border-b border-border/50 shrink-0">Memuat…</div>
+      <div id="obj-list" class="flex-1 overflow-y-auto slim-scroll min-h-0">
+        <div class="flex items-center gap-2 justify-center py-8 text-muted text-sm">
+          <div class="w-4 h-4 border-2 border-sand border-t-blue rounded-full animate-spin"></div> Memuat…
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP PANEL — hidden on mobile, 60% on md+ -->
+    <div class="hidden md:flex flex-col flex-1 min-w-0" style="height:50vh">
+      <div class="flex items-center justify-between flex-wrap gap-2 px-3 py-2 bg-cream border-b border-border shrink-0">
+        <div class="flex items-center gap-1.5 text-[.72rem] font-semibold uppercase tracking-widest text-muted">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Peta Sebaran
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5 text-[.67rem] text-muted"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-white inline-block" style="background:#990505"></span>Bangunan</div>
+          <div class="flex items-center gap-1.5 text-[.67rem] text-muted"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-white inline-block" style="background:#f8fc03"></span>Situs</div>
+          <div class="flex items-center gap-1.5 text-[.67rem] text-muted"><span class="w-2.5 h-2.5 rounded-full ring-2 ring-white inline-block" style="background:#140775"></span>Struktur</div>
+        </div>
+      </div>
+      <div id="home-map" class="flex-1 min-h-0" style="min-height:200px"></div>
+    </div>
+  </div>
+</div>
+  <!-- ── FILTER MODAL ── -->
+  <div id="filter-modal" class="hidden fixed inset-0 z-[950] flex items-end sm:items-center justify-center">
+    <div class="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" onclick="closeFilterModal()"></div>
+    <div class="relative bg-cream rounded-t-2xl sm:rounded-2xl w-full sm:max-w-sm shadow-lg2 overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-border">
+        <span class="font-display font-semibold text-[1rem] text-ink">Filter Peninggalan</span>
+        <button onclick="closeFilterModal()" class="w-7 h-7 rounded-full bg-sand flex items-center justify-center text-muted hover:bg-border transition-colors text-sm">✕</button>
+      </div>
+      <div class="px-5 py-4 space-y-5 max-h-[70vh] overflow-y-auto slim-scroll">
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kategori</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod active" data-g="kat2" data-v="all">Semua</button>
+            <button class="fmod" data-g="kat2" data-v="Bangunan">Bangunan</button>
+            <button class="fmod" data-g="kat2" data-v="Situs">Situs</button>
+            <button class="fmod" data-g="kat2" data-v="Struktur">Struktur</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Periode</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod active" data-g="per2" data-v="all">Semua</button>
+            <button class="fmod" data-g="per2" data-v="Kolonial_Belanda">Kolonial Belanda</button>
+            <button class="fmod" data-g="per2" data-v="Pendudukan_Jepang">Pendudukan Jepang</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kondisi</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod active" data-g="kon2" data-v="all">Semua</button>
+            <button class="fmod" data-g="kon2" data-v="Utuh">Utuh</button>
+            <button class="fmod" data-g="kon2" data-v="Tinggal_Sebagian">Sebagian</button>
+            <button class="fmod" data-g="kon2" data-v="Musnah">Musnah</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.67rem] font-bold uppercase tracking-widest text-muted mb-2">Kabupaten / Kota</div>
+          <div class="flex flex-wrap gap-2">
+            <button class="fmod active" data-g="kab2" data-v="all">Semua</button>
+            <button class="fmod" data-g="kab2" data-v="Badung">Badung</button>
+            <button class="fmod" data-g="kab2" data-v="Bangli">Bangli</button>
+            <button class="fmod" data-g="kab2" data-v="Buleleng">Buleleng</button>
+            <button class="fmod" data-g="kab2" data-v="Denpasar">Denpasar</button>
+            <button class="fmod" data-g="kab2" data-v="Gianyar">Gianyar</button>
+            <button class="fmod" data-g="kab2" data-v="Jembrana">Jembrana</button>
+            <button class="fmod" data-g="kab2" data-v="Karangasem">Karangasem</button>
+            <button class="fmod" data-g="kab2" data-v="Klungkung">Klungkung</button>
+            <button class="fmod" data-g="kab2" data-v="Tabanan">Tabanan</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2 px-5 py-4 border-t border-border bg-parchment">
+        <button onclick="clearFilters()" class="flex-1 py-2.5 rounded-xl border border-border text-[.85rem] font-medium text-muted hover:border-blue hover:text-blue transition-colors">Atur Ulang</button>
+        <button onclick="closeFilterModal()" class="flex-1 py-2.5 rounded-xl bg-blue text-white text-[.85rem] font-semibold hover:bg-blue-d transition-colors">Terapkan</button>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const KB={Bangunan:'#fdf0f0',Situs:'#feffd6',Struktur:'#edeeff',Kawasan:'#edf7ef'};
+const KC={Bangunan:'#990505',Situs:'#f8fc03',Struktur:'#140775',Kawasan:'#057c1e'};
+// Lucide SVG strings for JS-rendered content
+const IC={
+  building:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
+  landmark:'<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#090b5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  brickWall: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></svg>',
+  pin:     '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+};
+const KI={Bangunan:IC.building, Situs:IC.landmark, Struktur:IC.brickWall};
+
+let all=[],kat='all',q='',fPer2='all',fKon2='all',fKab2='all',hMap,mark={};
+
+(async()=>{
+  const [sR,hR]=await Promise.all([fetch('/api/stats'),fetch('/api/peninggalan')]);
+  const s=await sR.json(); all=await hR.json();
+  ctr('s-total', s.total_peninggalan);
+  ctr('s-map',   s.with_coordinates);
+  ctr('s-kab',   s.total_kabupaten);
+  const bel=all.filter(h=>h.periode.includes('Kolonial_Belanda')).length;
+  const jep=all.filter(h=>h.periode.includes('Pendudukan_Jepang')).length;
+  document.getElementById('summary-text').textContent=
+    'Tercatat '+all.length+' peninggalan sejarah masa kolonial di Provinsi Bali. Mencakup '+bel+' era Kolonial Belanda dan '+jep+' Pendudukan Jepang.';
+  renderList(); initMap(); setH();
+  lucide.createIcons();
+})();
+
+function ctr(id,t){const el=document.getElementById(id);let v=0,st=Math.max(1,Math.ceil(t/40));const i=setInterval(()=>{v=Math.min(v+st,t);el.textContent=v;if(v>=t)clearInterval(i);},28);}
+
+function vis(){return all.filter(h=>{if(kat!=='all'&&!h.kategori.includes(kat))return false;if(fPer2!=='all'&&!h.periode.includes(fPer2))return false;if(fKon2!=='all'&&!h.kondisi.includes(fKon2))return false;if(fKab2!=='all'&&(h.kabupaten||'')!==fKab2)return false;if(q&&!h.nama.toLowerCase().includes(q.toLowerCase()))return false;return true;});}
+
+function renderList(){
+  const items=vis();
+  document.getElementById('list-meta').textContent=items.length+' dari '+all.length+' peninggalan';
+  const el=document.getElementById('obj-list');
+  if(!items.length){el.innerHTML='<div class="flex flex-col items-center py-10 text-muted text-sm gap-1 text-center">Tidak ada hasil.</div>';return;}
+  el.innerHTML=items.map(h=>{
+    const k=h.kategori[0]||'Bangunan', col=KC[k]||'#A0522D', bg=KB[k]||'#f5ede8';
+    const per=h.periode[0]?h.periode[0].replace('Pendudukan_',''):'';
+    const fun=h.fungsi[0]?h.fungsi[0].replace(/_/g,' '):'';
+    const hasCoord=!!(h.lat&&h.lon);
+    return `<div class="flex items-center border-b border-border/30 hover:bg-blue-pale border-l-[3px] border-l-transparent hover:border-l-blue transition-colors duration-100">
+      <!-- Icon -->
+      <div class="pl-3 py-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${bg};color:${k==='Situs'?'#090b5e':col}">${KI[k]||IC.building}</div>
+      </div>
+      <!-- Main content — click → detail -->
+      <a href="/detail/${h.id}" class="flex-1 min-w-0 px-2.5 py-2.5 no-underline">
+        <div class="text-[.84rem] font-medium text-ink truncate">${h.nama}</div>
+        <div class="text-[.7rem] text-muted truncate">${h.lokasi[0]||'—'}${h.kabupaten?' · '+h.kabupaten:''}</div>
+        <div class="flex gap-1 mt-0.5 flex-wrap">
+          <span class="text-[.63rem] font-medium px-1.5 py-0.5 rounded" style="background:${bg};color:${k === 'Situs' ? '#090b5e' : col}">${k}</span>
+          ${per?`<span class="text-[.63rem] px-1.5 py-0.5 rounded bg-sand text-muted">${per}</span>`:''}
+          ${fun?`<span class="text-[.63rem] px-1.5 py-0.5 rounded bg-gold-pale text-gold">${fun}</span>`:''}
+        </div>
+      </a>
+      <!-- Map focus button (only if has coordinates) -->
+      ${hasCoord?`<button onclick="panMap('${h.id}',${h.lat},${h.lon})"
+        class="shrink-0 mr-2.5 w-8 h-8 rounded-lg border border-border flex items-center justify-center
+               text-muted hover:bg-blue hover:border-blue hover:text-white transition-all cursor-pointer"
+        title="Tampilkan di peta">${IC.pin}</button>`:'<div class="w-4 mr-2.5 shrink-0"></div>'}
+    </div>`;
+  }).join('');
+  // Sync map markers
+  if(hMap){
+    const ids=new Set(items.map(h=>h.id));
+    Object.entries(mark).forEach(([id,m])=>{if(ids.has(id))m.addTo(hMap);else hMap.removeLayer(m);});
+  }
+}
+
+function panMap(id,lat,lon){
+  if(hMap&&lat&&lon){hMap.setView([lat,lon],15,{animate:true});mark[id]?.openPopup();}
+}
+
+function pop(h){
+  const k=h.kategori[0]||'Bangunan',col=KC[k]||'#A0522D';
+  const img=h.thumbnail||'/static/images/image_not_available.jpg';
+  // Only kelurahan · kabupaten and fungsi
+  const lokasi=[h.lokasi[0],h.kabupaten].filter(Boolean).join(' · ');
+  const fun=h.fungsi.map(f=>f.replace(/_/g,' ')).join(', ');
+  return `<div style="font-family:Inter,sans-serif;width:235px">
+    <div style="height:96px;overflow:hidden;background:#e4e3f2;position:relative">
+      <img src="${img}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"/>
+      <div style="position:absolute;top:5px;left:5px;background:${col};color:white;padding:2px 6px;border-radius:4px;font-size:.62rem;font-weight:600">${k}</div>
+    </div>
+    <div style="padding:9px 10px">
+      <div style="font-family:Lora,serif;font-size:.92rem;font-weight:600;color:#0d1117;margin-bottom:2px;line-height:1.3">${h.nama}</div>
+      <div style="font-size:.7rem;color:#5a5f88;margin-bottom:${fun?'2px':'6px'}">${lokasi||'—'}</div>
+      ${fun?`<div style="font-size:.69rem;color:#7c6020;margin-bottom:6px;font-style:italic">${fun}</div>`:''}
+      <a href="/detail/${h.id}" style="display:inline-block;padding:4px 12px;border-radius:5px;background:#262FB4;color:white;font-size:.72rem;font-weight:500;text-decoration:none">Lihat Detail →</a>
+    </div></div>`;
+}
+
+function mkI(col,sz=19){return L.divIcon({html:`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${col};border:2.5px solid white;box-shadow:0 2px 8px rgba(0,0,0,.35)"></div>`,className:'',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});}
+
+function initMap(){
+  const BALI_B=L.latLngBounds([-9.0,114.3],[-7.8,116.0]);
+  hMap=L.map('home-map',{maxBounds:BALI_B,maxBoundsViscosity:1.0,minZoom:8,maxZoom:18}).setView([-8.4,115.1],10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(hMap);
+  all.forEach(h=>{
+    if(!h.lat||!h.lon)return;
+    const k=h.kategori[0]||'Bangunan',col=KC[k]||'#A0522D';
+    const m=L.marker([+h.lat,+h.lon],{icon:mkI(col)}).addTo(hMap).bindPopup(pop(h),{maxWidth:260,className:'kpop'});
+    mark[h.id]=m;
+  });
+  setTimeout(()=>hMap.invalidateSize(),200);
+  setTimeout(()=>hMap.invalidateSize(),700);
+}
+
+function hl(id){const h=all.find(x=>x.id===id);if(!h)return;mark[id]?.setIcon(mkI(KC[h.kategori[0]]||'#A0522D',26));}
+function uhl(id){const h=all.find(x=>x.id===id);if(!h)return;mark[id]?.setIcon(mkI(KC[h.kategori[0]]||'#A0522D',19));}
+
+document.querySelectorAll('.ktab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ktab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); kat=b.dataset.kat; renderList();
+}));
+document.getElementById('list-search').addEventListener('input',e=>{q=e.target.value;renderList();});
+function openFilterModal(){
+  // Sync fmod active states to current filter vars before showing
+  const map2={'kat2':kat,'per2':fPer2,'kon2':fKon2,'kab2':fKab2};
+  Object.entries(map2).forEach(([g,v])=>{
+    document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  });
+  document.getElementById('filter-modal').classList.remove('hidden');
+  if(window.lucide)lucide.createIcons();
+}
+function closeFilterModal(){document.getElementById('filter-modal').classList.add('hidden');}
+function updateFilterBadge(){
+  let n=0;if(kat!=='all')n++;if(fPer2!=='all')n++;if(fKon2!=='all')n++;if(fKab2!=='all')n++;
+  const b=document.getElementById('filter-badge');
+  if(b){b.textContent=n;b.classList.toggle('hidden',n===0);}
+}
+function clearFilters(){
+  kat='all';fPer2='all';fKon2='all';fKab2='all';
+  document.querySelectorAll('.fmod').forEach(b=>b.classList.toggle('active',b.dataset.v==='all'));
+  document.querySelectorAll('.ktab').forEach(b=>b.classList.toggle('active',b.dataset.kat==='all'));
+  updateFilterBadge();renderList();
+}
+document.querySelectorAll('.fmod').forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.g;
+  document.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(g==='kat2'){kat=b.dataset.v;document.querySelectorAll('.ktab').forEach(x=>x.classList.toggle('active',x.dataset.kat===kat));}
+  if(g==='per2')fPer2=b.dataset.v;
+  if(g==='kon2')fKon2=b.dataset.v;
+  if(g==='kab2')fKab2=b.dataset.v;
+  updateFilterBadge();renderList();
+}));
+
+function setH(){
+  if(window.innerWidth<768)return;
+  const statsH=document.querySelector('.grid.grid-cols-3')?.closest('.bg-cream')?.offsetHeight||100;
+  const summH=document.querySelector('.bg-blue-pale')?.offsetHeight||36;
+  const h=window.innerHeight-56-statsH-summH-28;
+  const sp=document.getElementById('main-split');
+  if(sp&&h>200){
+    sp.style.height=h+'px';
+    const lp=document.getElementById('list-panel');
+    if(lp)lp.style.height='100%';
+    const mp=sp.querySelector('.hidden.md\\:flex');
+    if(mp)mp.style.height='100%';
+  }
+}
+window.addEventListener('resize',()=>{setH();setTimeout(()=>hMap&&hMap.invalidateSize(),100);});
+</script>
+<style>
+.ktab{padding:.24rem .75rem;border-radius:20px;font-size:.72rem;font-weight:500;border:1.5px solid #c8c9e8;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:4px;}
+.ktab.active{background:#262FB4;border-color:#262FB4;color:white;}@media(hover:hover){.ktab:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+.fmod{padding:.3rem .85rem;border-radius:20px;font-size:.8rem;font-weight:500;border:1.5px solid #c8c9e8;background:transparent;color:#5a5f88;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;}
+.fmod.active{background:#262FB4;border-color:#262FB4;color:white;}@media(hover:hover){.fmod:hover:not(.active){background:#eef0fb;border-color:#262FB4;color:#262FB4;}}
+.kpop .leaflet-popup-content-wrapper{padding:0;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(38,47,180,.2);}
+.kpop .leaflet-popup-content{margin:0;}
+.kpop .leaflet-popup-tip-container{display:none;}
+</style>
+{% endblock %}

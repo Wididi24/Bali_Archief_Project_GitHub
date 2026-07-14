@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Kelola Ontologi — Admin — Bali Archief{% endblock %}
+{% block extra_css %}
+.row-link:hover{background:#f0f4ff;}
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen bg-parchment">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+
+    <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+      <div>
+        <div class="text-xs text-muted mb-1">
+          <a href="{{ url_for('admin_dashboard') }}" class="text-blue hover:underline">Dashboard</a>
+          <span class="mx-1">/</span> Kelola Ontologi
+        </div>
+        <h1 class="font-display text-2xl font-bold text-ink">Kelola Peninggalan Ontologi</h1>
+        <p class="text-sm text-muted mt-0.5">{{ total }} peninggalan tersimpan dalam OWL</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="text-sm px-3 py-2 rounded-lg border border-border text-muted hover:border-blue hover:text-blue transition-colors">
+          ← Dashboard
+        </a>
+        <a href="{{ url_for('admin_ontologi_tambah') }}"
+           class="text-sm px-4 py-2 rounded-lg bg-blue text-white font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i> Tambah Peninggalan
+        </a>
+      </div>
+    </div>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+      <div class="mb-4 px-4 py-2.5 rounded-lg text-sm
+        {% if cat=='error' %}bg-red-50 text-red-700 border border-red-200
+        {% elif cat=='success' %}bg-green-50 text-green-700 border border-green-200
+        {% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- Ontology CRUD notice -->
+    <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-5 text-sm text-amber-800">
+      <strong>Perhatian:</strong> Perubahan melalui halaman ini ditujukan untuk penambahan/pembaruan data individu yang telah diverifikasi dari usulan pengguna.
+      Untuk perubahan struktural (kelas baru, properti baru), gunakan perangkat lunak Protégé. 
+    </div>
+
+    <div class="bg-cream border border-border rounded-xl overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-parchment text-muted text-[.68rem] uppercase tracking-widest">
+          <tr>
+            <th class="text-left px-4 py-2.5">Nama</th>
+            <th class="text-left px-4 py-2.5 hidden md:table-cell">Kategori</th>
+            <th class="text-left px-4 py-2.5 hidden md:table-cell">Periode</th>
+            <th class="text-left px-4 py-2.5 hidden lg:table-cell">Kabupaten</th>
+            <th class="text-center px-4 py-2.5">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr class="row-link border-t border-border/40 transition-colors">
+            <td class="px-4 py-3">
+              <div class="font-medium text-ink">{{ item.nama }}</div>
+              <div class="text-xs text-muted font-mono">{{ item.id }}</div>
+            </td>
+            <td class="px-4 py-3 hidden md:table-cell text-muted text-xs">
+              {{ item.kategori|join(', ') or '—' }}
+            </td>
+            <td class="px-4 py-3 hidden md:table-cell text-muted text-xs">
+              {{ item.periode|join(', ')|replace('Pendudukan_','') or '—' }}
+            </td>
+            <td class="px-4 py-3 hidden lg:table-cell text-muted text-xs">
+              {{ item.kabupaten or '—' }}
+            </td>
+            <td class="px-4 py-3 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <a href="{{ url_for('admin_ontologi_edit', ind_id=item.id) }}"
+                   class="text-blue text-xs px-2 py-1 rounded border border-blue hover:bg-blue hover:text-white transition-colors">
+                  Edit
+                </a>
+                <form method="POST" action="{{ url_for('admin_ontologi_delete', ind_id=item.id) }}"
+                      onsubmit="return confirm('Hapus {{ item.nama }} dari ontologi?')" style="display:inline">
+                  <button type="submit"
+                          class="text-red-600 text-xs px-2 py-1 rounded border border-red-300 hover:bg-red-600 hover:text-white transition-colors">
+                    Hapus
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

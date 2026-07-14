@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% block title %}{{ sub.nama }} — Admin — Bali Archief{% endblock %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock %}
+{% block extra_css %}
+.field-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5a5f88;margin-bottom:2px;}
+.field-val{font-size:.84rem;color:#0d1117;}
+.badge-pending {background:#FEF3C7;color:#92400E;}
+.badge-verified{background:#D1FAE5;color:#065F46;}
+.badge-rejected{background:#FEE2E2;color:#991B1B;}
+.photo-thumb{width:88px;height:66px;object-fit:cover;border-radius:8px;border:1.5px solid #c8c9e8;cursor:pointer;transition:transform .15s;}
+.photo-thumb:hover{transform:scale(1.05);}
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen bg-parchment">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+
+    <!-- Breadcrumb -->
+    <div class="text-xs text-muted mb-4">
+      <a href="{{ url_for('admin_dashboard') }}" class="text-blue hover:underline">Dashboard</a>
+      <span class="mx-1">/</span> Detail Usulan
+    </div>
+
+    <div class="bg-cream border border-border rounded-2xl overflow-hidden shadow-sm">
+
+      <!-- Title bar -->
+      <div class="px-6 py-4 border-b border-border flex items-start justify-between gap-3">
+        <div>
+          <h1 class="font-display text-xl font-bold text-ink">{{ sub.nama }}</h1>
+          <div class="text-xs text-muted mt-0.5">ID: {{ sub.id }} &nbsp;·&nbsp; {{ sub.timestamp[:19].replace('T',' ') }} UTC</div>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full badge-{{ sub.status or 'pending' }}">
+          {{ (sub.status or 'pending')|upper }}
+        </span>
+      </div>
+
+      <!-- Field grid -->
+      <div class="px-6 py-4 grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-4 border-b border-border">
+        {% for label, key in [
+          ('Kategori','kategori'),('Periode','periode'),('Fungsi Lampau','fungsi'),('Fungsi Kini','fungsiKini'),
+          ('Kabupaten','kabupaten'),('Kondisi','kondisi'),('Alamat','alamat'),
+          ('Latitude','lat'),('Longitude','lon')
+        ] %}
+        {% if sub.get(key) %}
+        <div>
+          <div class="field-label">{{ label }}</div>
+          <div class="field-val">{{ sub[key] }}</div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% if sub.get('bahan') %}
+        <div>
+          <div class="field-label">Bahan</div>
+          <div class="field-val">{{ sub.bahan|join(', ') }}</div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Keterangan -->
+      {% if sub.get('keterangan') %}
+      <div class="px-6 py-4 border-b border-border">
+        <div class="field-label mb-1">Keterangan</div>
+        <div class="field-val leading-relaxed">{{ sub.keterangan }}</div>
+      </div>
+      {% endif %}
+
+      <!-- Pelapor -->
+      <div class="px-6 py-4 border-b border-border flex gap-8">
+        <div>
+          <div class="field-label">Pelapor</div>
+          <div class="field-val">{{ sub.pelapor_nama or '—' }}</div>
+        </div>
+        <div>
+          <div class="field-label">Kontak</div>
+          <div class="field-val">{{ sub.pelapor_kontak or '—' }}</div>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      {% set photos = sub.get('foto', []) %}
+      {% if photos %}
+      <div class="px-6 py-4 border-b border-border">
+        <div class="field-label mb-2">Foto ({{ photos|length }})</div>
+        <div class="flex gap-2 flex-wrap">
+          {% for fname in photos %}
+          <a href="/static/images/pending/{{ fname }}" target="_blank" rel="noopener">
+            <img src="/static/images/pending/{{ fname }}" alt="foto"
+                 class="photo-thumb" loading="lazy"
+                 onerror="this.parentElement.style.display='none'"/>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Admin note from previous updates -->
+      {% if sub.get('admin_note') %}
+      <div class="px-6 py-4 bg-amber-50 border-b border-border">
+        <div class="field-label mb-1">Catatan Admin (sebelumnya)</div>
+        <div class="field-val">{{ sub.admin_note }}</div>
+        {% if sub.get('admin_updated') %}
+        <div class="text-xs text-muted mt-1">Diperbarui: {{ sub.admin_updated[:19].replace('T',' ') }} UTC oleh {{ sub.admin_by }}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Update form (AJAX + SweetAlert2) -->
+      <div class="px-6 py-5">
+        <div class="font-semibold text-sm text-ink mb-3 flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-4 h-4"></i> Perbarui Status &amp; Catatan
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="field-label block mb-1">Status</label>
+            <select id="inp-status"
+                    class="w-full border border-border rounded-lg px-3 py-2 text-sm bg-parchment focus:outline-none focus:border-blue">
+              {% for val, lbl in [('pending','Menunggu'),('verified','Terverifikasi'),('rejected','Ditolak')] %}
+              <option value="{{ val }}" {% if sub.status == val %}selected{% endif %}>{{ lbl }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="field-label block mb-1">Catatan Admin</label>
+            <input id="inp-note" type="text" value="{{ sub.admin_note or '' }}"
+                   placeholder="Catatan opsional…"
+                   class="w-full border border-border rounded-lg px-3 py-2 text-sm bg-parchment focus:outline-none focus:border-blue"/>
+          </div>
+        </div>
+        <div class="flex gap-2 flex-wrap items-center">
+          <button onclick="doSave()"
+                  class="bg-blue text-white text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Perubahan
+          </button>
+          <a href="{{ url_for('admin_dashboard') }}"
+             class="text-sm px-4 py-2 rounded-lg border border-border text-muted hover:border-blue hover:text-blue transition-colors flex items-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali
+          </a>
+        </div>
+
+        <!-- Hapus Usulan — completely separate from update, NOT nested -->
+        <div class="mt-4 pt-4 border-t border-border/50">
+          <button onclick="doHapus()"
+                  class="text-red-600 text-sm font-semibold px-4 py-2 rounded-lg border border-red-300 hover:bg-red-600 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Usulan
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const SUB_ID = "{{ sub.id }}";
+const SUB_NAMA = {{ sub.nama | tojson }};
+
+async function doSave() {
+  const status = document.getElementById('inp-status').value;
+  const note   = document.getElementById('inp-note').value.trim();
+  const fd = new FormData();
+  fd.append('status', status);
+  fd.append('admin_note', note);
+  try {
+    const r = await fetch("{{ url_for('admin_update', sub_id=sub.id) }}", {
+      method: 'POST', body: fd,
+      headers: {'X-Requested-With': 'XMLHttpRequest'}
+    });
+    // admin_update redirects on success — if we get a 200/302 it worked
+    if (r.ok || r.redirected) {
+      await Swal.fire({
+        icon: 'success',
+        title: 'Berhasil Disimpan',
+        html: `<span style="font-size:.88rem;color:#5a5f88">Perubahan pada usulan <strong>${SUB_NAMA}</strong> telah disimpan.</span>`,
+        confirmButtonColor: '#262FB4',
+        confirmButtonText: 'OK',
+        timer: 3000, timerProgressBar: true,
+      });
+      window.location.reload();
+    } else {
+      throw new Error('Server error ' + r.status);
+    }
+  } catch(e) {
+    Swal.fire({ icon:'error', title:'Gagal Menyimpan', text: String(e), confirmButtonColor:'#262FB4' });
+  }
+}
+
+async function doHapus() {
+  const result = await Swal.fire({
+    icon: 'warning',
+    title: 'Hapus Usulan?',
+    html: `<span style="font-size:.88rem;color:#5a5f88">Usulan <strong>${SUB_NAMA}</strong> akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.</span>`,
+    showCancelButton: true,
+    confirmButtonColor: '#dc2626',
+    cancelButtonColor: '#6b7280',
+    confirmButtonText: 'Ya, Hapus',
+    cancelButtonText: 'Batal',
+  });
+  if (!result.isConfirmed) return;
+  const fd = new FormData();
+  try {
+    const r = await fetch("{{ url_for('admin_delete', sub_id=sub.id) }}", {
+      method: 'POST', body: fd,
+      headers: {'X-Requested-With': 'XMLHttpRequest'}
+    });
+    if (r.ok || r.redirected) {
+      await Swal.fire({
+        icon: 'success', title: 'Usulan Dihapus',
+        html: `<span style="font-size:.88rem;color:#5a5f88">Usulan <strong>${SUB_NAMA}</strong> telah dihapus.</span>`,
+        confirmButtonColor: '#262FB4', timer: 2500, timerProgressBar: true,
+      });
+      window.location.href = "{{ url_for('admin_dashboard') }}";
+    } else {
+      throw new Error('Server error ' + r.status);
+    }
+  } catch(e) {
+    Swal.fire({ icon:'error', title:'Gagal Menghapus', text: String(e), confirmButtonColor:'#262FB4' });
+  }
+}
+</script>
+{% endblock %}

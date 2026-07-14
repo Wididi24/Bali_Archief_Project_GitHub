@@ -1,0 +1,2789 @@
+[
+  {
+    "id": "Aula_Batalyon_Zeni_Tempur_18",
+    "nama": "Aula Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Batalyon Zeni Tempur 18"
+    ],
+    "lat": "-8.54268",
+    "lon": "115.32548",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Balai_Bengong_Museum_Bali",
+    "nama": "Balai Bengong Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Bale_Bundar_Taman_Ujung_Sukasada",
+    "nama": "Bale Bundar Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Bale_Gili_Taman_Ujung_Sukasada",
+    "nama": "Bale Gili Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Bale_Kambang_Taman_Ujung_Sukasada",
+    "nama": "Bale Kambang Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik",
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Bale_Kapal_Taman_Ujung_Sukasada",
+    "nama": "Bale Kapal Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Tinggal_Sebagian"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Bale_Kulkul_Museum_Bali",
+    "nama": "Bale Kulkul Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Bale_Lunjuk_Taman_Ujung_Sukasada",
+    "nama": "Bale Lunjuk Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Bale_Warak_Taman_Ujung_Sukasada",
+    "nama": "Bale Warak Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [
+      "Padas"
+    ],
+    "kondisi": [
+      "Tinggal_Sebagian"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Batalyon_Zeni_Tempur_18",
+    "nama": "Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [],
+    "lat": "-8.542671",
+    "lon": "115.325351",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Beji_Pemandian_Museum_Bali",
+    "nama": "Beji Pemandian Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "W F J Kroon"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Bendungan_Pesagi",
+    "nama": "Bendungan Pesagi",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Pesagi"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.413299",
+    "lon": "115.101526",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Tabanan"
+  },
+  {
+    "id": "Bunker_II_Desa_Celagilan",
+    "nama": "Bunker II Desa Celagilan",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Suana"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.718556",
+    "lon": "115.594861",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Klungkung"
+  },
+  {
+    "id": "Bunker_I_Desa_Celagilan",
+    "nama": "Bunker I Desa Celagilan",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Suana"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Tinggal_Sebagian"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.718556",
+    "lon": "115.594861",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Klungkung"
+  },
+  {
+    "id": "Dam_Bindu",
+    "nama": "Dam Bindu",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kesiman"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Tukad Bindu"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gapura_Gedong_Kirtya",
+    "nama": "Gapura Gedong Kirtya",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Paket Agung"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Gedong Kirtya"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gapura_Gedung_Karangasem_Museum_Bali",
+    "nama": "Gapura Gedung Karangasem Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gapura_Halaman_Buleleng_Museum_Bali",
+    "nama": "Gapura Halaman Buleleng Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gapura_Halaman_Tabanan_Museum_Bali",
+    "nama": "Gapura Halaman Tabanan Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gapura_Halaman_Tengah_Kanan_Museum_Bali",
+    "nama": "Gapura Halaman Tengah Kanan Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gapura_Halaman_Tengah_Museum_Bali",
+    "nama": "Gapura Halaman Tengah Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gardu_Listrik_Diponegoro",
+    "nama": "Gardu Listrik Diponegoro",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Baru"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gardu_Listrik_Gajah_Mada",
+    "nama": "Gardu Listrik Gajah Mada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Banjar Jawa"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gardu_Listrik_Surapati",
+    "nama": "Gardu Listrik Surapati",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Baru"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gedong_Cina_Puri_Kelodan",
+    "nama": "Gedong Cina Puri Kelodan",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Karangasem"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Puri Kelodan Karangasem"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Gedong_Kirtya",
+    "nama": "Gedong Kirtya",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Paket Agung"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.12480",
+    "lon": "115.09634",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gedung_Bale_Bengong_Museum_Le_Mayeur",
+    "nama": "Gedung Bale Bengong Museum Le Mayeur",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Sanur"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Adrien-Jean Le Mayeur"
+    ],
+    "bagianDari": [
+      "Museum Le Mayeur"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Buleleng_Museum_Bali",
+    "nama": "Gedung Buleleng Museum Bali",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda",
+      "W F J Kroon"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Karangasem_Museum_Bali",
+    "nama": "Gedung Karangasem Museum Bali",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda",
+      "W F J Kroon"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Pameran_Utama_Museum_Le_Mayeur",
+    "nama": "Gedung Pameran Utama Museum Le Mayeur",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Sanur"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Adrien-Jean Le Mayeur"
+    ],
+    "bagianDari": [
+      "Museum Le Mayeur"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Pecanangan_Museum_Le_Mayeur",
+    "nama": "Gedung Pecanangan Museum Le Mayeur",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Sanur"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Adrien-Jean Le Mayeur"
+    ],
+    "bagianDari": [
+      "Museum Le Mayeur"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Perpustakaan_Kampus_STKIP_Singaraja",
+    "nama": "Gedung Perpustakaan Kampus STKIP Singaraja",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Bugis"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Kampus STKIP Singaraja"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gedung_Tabanan_Museum_Bali",
+    "nama": "Gedung Tabanan Museum Bali",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda",
+      "W F J Kroon"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Gedung_Veteran",
+    "nama": "Gedung Veteran",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Paket Agung"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Gereja_Katholik_Hati_Kudus_Yesus_Palasari",
+    "nama": "Gereja Katholik Hati Kudus Yesus Palasari",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Ekasari"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Bernardus Blanken",
+      "Bruder Ignatius"
+    ],
+    "bagianDari": [],
+    "lat": "-8.255431",
+    "lon": "114.540009",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Jembrana"
+  },
+  {
+    "id": "Gereja_PNIEL_Blimbingsari",
+    "nama": "Gereja PNIEL Blimbingsari",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Belimbingsari"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Masyarakat"
+    ],
+    "bagianDari": [],
+    "lat": "-8.237614",
+    "lon": "114.518773",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Jembrana"
+  },
+  {
+    "id": "Goa_II_Desa_Banjarangkan",
+    "nama": "Goa II Desa Banjarangkan",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_I_Desa_Banjarangkan",
+    "nama": "Goa I Desa Banjarangkan",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_1a_Banjar_Kangin",
+    "nama": "Goa Jepang 1a Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_1b_Banjar_Kangin",
+    "nama": "Goa Jepang 1b Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_1c_Banjar_Kangin",
+    "nama": "Goa Jepang 1c Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_2a_Banjar_Kangin",
+    "nama": "Goa Jepang 2a Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_2b_Banjar_Kangin",
+    "nama": "Goa Jepang 2b Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_2c_Banjar_Kangin",
+    "nama": "Goa Jepang 2c Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_3a_Banjar_Kangin",
+    "nama": "Goa Jepang 3a Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_3b_Banjar_Kangin",
+    "nama": "Goa Jepang 3b Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_3c_Banjar_Kangin",
+    "nama": "Goa Jepang 3c Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_Banjar_Kangin",
+    "nama": "Goa Jepang Banjar Kangin",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [
+      "Desa Lembongan"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [],
+    "lat": "-8.687974",
+    "lon": "115.452836",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Klungkung"
+  },
+  {
+    "id": "Goa_Jepang_II_Banjar_Koripan",
+    "nama": "Goa Jepang II Banjar Koripan",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Jepang_I_Banjar_Koripan",
+    "nama": "Goa Jepang I Banjar Koripan",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Goa_Kepiting",
+    "nama": "Goa Kepiting",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Suana"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.720227",
+    "lon": "115.594617",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Klungkung"
+  },
+  {
+    "id": "Gudang_Alat_Batalyon_Zeni_Tempur_18",
+    "nama": "Gudang Alat Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Batalyon Zeni Tempur 18"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Halaman_Bertingkat_Taman_Ujung_Sukasada",
+    "nama": "Halaman Bertingkat Taman Ujung Sukasada",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Hotel_Inna_Bali_Heritage",
+    "nama": "Hotel Inna Bali Heritage",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Dauh Puri Kaja"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Jangkar_Kuno_Bunutan",
+    "nama": "Jangkar Kuno Bunutan",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [
+      "Desa Bunutan"
+    ],
+    "bahan": [
+      "Logam"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [],
+    "lat": "-8.364652",
+    "lon": "115.700656",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Jembatan_Gantung_Blahbatuh",
+    "nama": "Jembatan Gantung Blahbatuh",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Blahbatuh"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Musnah"
+    ],
+    "status": [],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.566099",
+    "lon": "115.292511",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Jembatan_Gantung_Sukawati",
+    "nama": "Jembatan Gantung Sukawati",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Sukawati"
+    ],
+    "bahan": [
+      "Logam"
+    ],
+    "kondisi": [
+      "Tinggal_Sebagian"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.6026802",
+    "lon": "115.281972",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Jembatan_Kolonial_Kampung_Tinggi",
+    "nama": "Jembatan Kolonial Kampung Tinggi",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Baru"
+    ],
+    "bahan": [
+      "Gamping"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.103802",
+    "lon": "115.090278",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kamar_Bola_Singaraja",
+    "nama": "Kamar Bola Singaraja",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Banjar Jawa"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.117183",
+    "lon": "115.092183",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kampus_STKIP_Singaraja",
+    "nama": "Kampus STKIP Singaraja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Singaraja"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kantor_Bupati_Buleleng",
+    "nama": "Kantor Bupati Buleleng",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Paket Agung"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kantor_Mayon_Markas_Batalyon_Zeni_Tempur_18",
+    "nama": "Kantor Mayon Markas Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Batalyon Zeni Tempur 18"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Kantor_Pelabuhan_Duana",
+    "nama": "Kantor Pelabuhan Duana",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Bugis"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kantor_Persit_Kartika_Candra_Kirana_Batalyon_Zeni_Tempur_18",
+    "nama": "Kantor Persit Kartika Candra Kirana Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Batalyon Zeni Tempur 18"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Kelenteng_Ling_Gwan_Kiong",
+    "nama": "Kelenteng Ling Gwan Kiong",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Bugis"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Masyarakat"
+    ],
+    "bagianDari": [],
+    "lat": "-8.103901",
+    "lon": "115.089832",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kelenteng_Seng_Hong_Bio",
+    "nama": "Kelenteng Seng Hong Bio",
+    "kategori": [
+      "Bangunan",
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Bugis"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Lie Eng Tjie"
+    ],
+    "bagianDari": [],
+    "lat": "-8.102030",
+    "lon": "115.092027",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kolam_Pancuran_Goa_Jepang_Banjar_Kangin",
+    "nama": "Kolam Pancuran Goa Jepang Banjar Kangin",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [
+      "Goa Jepang Banjar Kangin"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Kolam_Taman_Ujung_Sukasada",
+    "nama": "Kolam Taman Ujung Sukasada",
+    "kategori": [],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Taman Ujung Sukasada"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Kompleks_Bangunan_Kolonial_Jalan_Erlangga_Singaraja",
+    "nama": "Kompleks Bangunan Kolonial Jalan Erlangga Singaraja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Kampung Singaraja"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kompleks_Bangunan_Kolonial_Jalan_Imam_Bonjol_Singaraja",
+    "nama": "Kompleks Bangunan Kolonial Jalan Imam Bonjol Singaraja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Kampung Singaraja"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Kompleks_Bangunan_Kolonial_Jalan_Surapati_Singaraja",
+    "nama": "Kompleks Bangunan Kolonial Jalan Surapati Singaraja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Kampung Singaraja"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Masjid_Keramat",
+    "nama": "Masjid Keramat",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kampung Baru"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Sunan Prapen"
+    ],
+    "bagianDari": [],
+    "lat": "-8.105290",
+    "lon": "115.090557",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Museum_Bali",
+    "nama": "Museum Bali",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.657554",
+    "lon": "115.218647",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Museum_Le_Mayeur",
+    "nama": "Museum Le Mayeur",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Sanur Kauh"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Adrien-Jean Le Mayeur"
+    ],
+    "bagianDari": [],
+    "lat": "-8.674904",
+    "lon": "115.263668",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Pemandian_Goa_Jepang_Desa_Suana",
+    "nama": "Pemandian Goa Jepang Desa Suana",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Pondasi_Bangunan_Tirta_Gangga",
+    "nama": "Pondasi Bangunan Tirta Gangga",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Ababi"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [
+      "Tirta Gangga"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Puri_Gede_Karangasem",
+    "nama": "Puri Gede Karangasem",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Karangasem"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Puri_Kelodan_Karangasem",
+    "nama": "Puri Kelodan Karangasem",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Karangasem"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.444518",
+    "lon": "115.615638",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Ruang_Staf_Batalyon_Zeni_Tempur_18",
+    "nama": "Ruang Staf Batalyon Zeni Tempur 18",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Gianyar"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "Batalyon Zeni Tempur 18"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "Rumah_Adat_Kampung_Bugis",
+    "nama": "Rumah Adat Kampung Bugis",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Kelurahan Kampung Bugis"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.105235",
+    "lon": "115.085136",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Rumah_Dinas_European_Lager_School_K_W_Wolterng",
+    "nama": "Rumah Dinas European Lager School K W Wolterng",
+    "kategori": [
+      "Bangunan"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Banjar Jawa"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Rumah_Kediaman_Alm_Mr_I_Gusti_Ketut_Pudja",
+    "nama": "Rumah Kediaman Alm Mr I Gusti Ketut Pudja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Sukasada"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Masyarakat"
+    ],
+    "bagianDari": [],
+    "lat": "-8.138013",
+    "lon": "115.101774",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "SD_Negeri_1_Kawan",
+    "nama": "SD Negeri 1 Kawan",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kawan"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.453626",
+    "lon": "115.356495",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Bangli"
+  },
+  {
+    "id": "SD_Negeri_1_Sukawati",
+    "nama": "SD Negeri 1 Sukawati",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Sukawati"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.595728",
+    "lon": "115.280532",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Gianyar"
+  },
+  {
+    "id": "SD_Negeri_Nomor_1_Dauh_Peken",
+    "nama": "SD Negeri Nomor 1 Dauh Peken",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Dauh Peken"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.443243",
+    "lon": "115.120684",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Tabanan"
+  },
+  {
+    "id": "SMP_Negeri_1_Singaraja",
+    "nama": "SMP Negeri 1 Singaraja",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Jepang"
+    ],
+    "lokasi": [
+      "Kelurahan Banjar Bali"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Tidak_Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Jepang"
+    ],
+    "bagianDari": [],
+    "lat": "-8.110799",
+    "lon": "115.091768",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Buleleng"
+  },
+  {
+    "id": "Saluran_Irigasi_Bhet_Gedong",
+    "nama": "Saluran Irigasi Bhet Gedong",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Jatiluwih"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.365869",
+    "lon": "115.133139",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Tabanan"
+  },
+  {
+    "id": "Saluran_Irigasi_Subak_Uma_Desa",
+    "nama": "Saluran Irigasi Subak Uma Desa",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Jatiluwih"
+    ],
+    "bahan": [
+      "Padas"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.382193",
+    "lon": "115.120996",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Tabanan"
+  },
+  {
+    "id": "Sumur_SD_Negeri_Nomor_1_Dauh_Peken",
+    "nama": "Sumur SD Negeri Nomor 1 Dauh Peken",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [
+      "SD Negeri Nomor 1 Dauh Peken"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Sumur_Tua_Goa_Jepang_Desa_Lembongan",
+    "nama": "Sumur Tua Goa Jepang Desa Lembongan",
+    "kategori": [],
+    "periode": [],
+    "lokasi": [],
+    "bahan": [],
+    "kondisi": [],
+    "status": [],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": null
+  },
+  {
+    "id": "Taman_Beji_Museum_Bali",
+    "nama": "Taman Beji Museum Bali",
+    "kategori": [
+      "Struktur"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Dangin Puri"
+    ],
+    "bahan": [
+      "Paras_Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [
+      "Museum Bali"
+    ],
+    "lat": null,
+    "lon": null,
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  },
+  {
+    "id": "Taman_Ujung_Sukasada",
+    "nama": "Taman Ujung Sukasada",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Tumbu"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [],
+    "lat": "-8.464204",
+    "lon": "115.630800",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Terowongan_Sangketan",
+    "nama": "Terowongan Sangketan",
+    "kategori": [
+      "Situs",
+      "Struktur"
+    ],
+    "periode": [],
+    "lokasi": [
+      "Desa Penatahan"
+    ],
+    "bahan": [
+      "Batu"
+    ],
+    "kondisi": [
+      "Tinggal_Sebagian"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [],
+    "bagianDari": [],
+    "lat": "-8.433808",
+    "lon": "115.126940",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Tabanan"
+  },
+  {
+    "id": "Tirta_Gangga",
+    "nama": "Tirta Gangga",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Desa Ababi"
+    ],
+    "bahan": [
+      "Bata"
+    ],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "I Gusti Bagus Jelantik"
+    ],
+    "bagianDari": [],
+    "lat": "-8.412099",
+    "lon": "115.587302",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Karangasem"
+  },
+  {
+    "id": "Tukad_Bindu",
+    "nama": "Tukad Bindu",
+    "kategori": [
+      "Situs"
+    ],
+    "periode": [
+      "Pendudukan_Belanda"
+    ],
+    "lokasi": [
+      "Kelurahan Kesiman"
+    ],
+    "bahan": [],
+    "kondisi": [
+      "Utuh"
+    ],
+    "status": [
+      "Terpelihara"
+    ],
+    "dibangunOleh": [
+      "Pemerintah Kolonial Belanda"
+    ],
+    "bagianDari": [],
+    "lat": "-8.642515",
+    "lon": "115.236167",
+    "alamat": null,
+    "luas": null,
+    "kabupaten": "Denpasar"
+  }
+]

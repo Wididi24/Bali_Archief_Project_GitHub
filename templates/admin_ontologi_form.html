@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Tambah' if action=='tambah' else 'Edit' }} Peninggalan — Admin — Bali Archief{% endblock %}
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{% endblock %}
+{% block extra_css %}
+.section-head{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#5a5f88;padding:10px 20px;background:#f5f5fb;border-bottom:1px solid #c8c9e8;}
+.field-group{padding:16px 20px;border-bottom:1px solid #e8e9f4;}
+.field-group:last-child{border-bottom:none;}
+label.fl{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#5a5f88;margin-bottom:4px;}
+.inp{width:100%;border:1.5px solid #c8c9e8;border-radius:8px;padding:7px 12px;font-size:.85rem;background:#fafafe;transition:border .15s;}
+.inp:focus{outline:none;border-color:#262FB4;box-shadow:0 0 0 2px rgba(38,47,180,.1);}
+.check-group{display:flex;flex-wrap:wrap;gap:8px;}
+.check-group label{display:flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer;padding:4px 10px;border:1.5px solid #c8c9e8;border-radius:20px;transition:all .15s;}
+.check-group input[type=checkbox]:checked + span,.check-group input[type=checkbox]:checked{accent-color:#262FB4;}
+.check-group label:has(input:checked){border-color:#262FB4;background:#eef0fb;color:#262FB4;}
+.photo-thumb{width:80px;height:60px;object-fit:cover;border-radius:6px;border:1.5px solid #c8c9e8;}
+{% endblock %}
+{% block content %}
+<div class="pt-14 min-h-screen bg-parchment">
+  <div class="max-w-2xl mx-auto px-4 py-8">
+
+    <div class="text-xs text-muted mb-4">
+      <a href="{{ url_for('admin_dashboard') }}" class="text-blue hover:underline">Dashboard</a>
+      <span class="mx-1">/</span>
+      <a href="{{ url_for('admin_ontologi') }}" class="text-blue hover:underline">Kelola Ontologi</a>
+      <span class="mx-1">/</span> {{ 'Tambah Peninggalan' if action=='tambah' else 'Edit: '+item.nama }}
+    </div>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+      <div class="mb-4 px-4 py-2.5 rounded-lg text-sm
+        {% if cat=='error' %}bg-red-50 text-red-700 border border-red-200
+        {% else %}bg-green-50 text-green-700 border border-green-200{% endif %}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data"
+          class="bg-cream border border-border rounded-2xl overflow-hidden shadow-sm">
+
+      <!-- Identitas -->
+      <div class="section-head">Identitas Peninggalan</div>
+      <div class="field-group">
+        <label class="fl">Nama Peninggalan</label>
+        {% if action == 'edit' %}
+        <input name="nama" required class="inp bg-sand/60 cursor-not-allowed" readonly
+               value="{{ item.nama if item else '' }}"
+               title="Nama tidak dapat diubah karena merupakan IRI individu dalam ontologi."/>
+        <p class="text-xs text-muted mt-1 flex items-center gap-1">
+          <i data-lucide="lock" class="w-3 h-3 shrink-0"></i>
+          Nama tidak dapat diubah untuk menjaga integritas IRI ontologi.
+        </p>
+        {% else %}
+        <input name="nama" required class="inp" placeholder="Contoh: Gedung Kirtya"
+               value=""/>
+        <p class="text-xs text-muted mt-1">Nama akan digunakan sebagai IRI individu dan tidak dapat diubah setelah disimpan.</p>
+        {% endif %}
+      </div>
+      <div class="field-group grid grid-cols-2 gap-4">
+        <div>
+          <label class="fl">Nama Lain</label>
+          <input name="namaLain" class="inp" placeholder="Nama alternatif jika ada"
+                 value="{{ item.namaLain if item and item.namaLain else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Tahun Pembangunan</label>
+          <input name="tahunPembangunan" class="inp" type="number" placeholder="Contoh: 1912"
+                 value="{{ item.tahunPembangunan if item and item.tahunPembangunan else '' }}"/>
+        </div>
+      </div>
+
+      <!-- Kategori -->
+      <div class="field-group">
+        <label class="fl">Kategori</label>
+        <div class="check-group">
+          {% for opt in options.kategori %}
+          <label><input type="checkbox" name="kategori" value="{{ opt }}"
+            {% if item and opt in item.kategori %}checked{% endif %}/>
+          <span>{{ opt }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Periode -->
+      <div class="field-group">
+        <label class="fl">Periode Kolonial <span style="font-size:.65rem;font-weight:400;color:#9ca3af">(pilih satu)</span></label>
+        <div class="check-group">
+          {% for opt in options.periode %}
+          <label><input type="radio" name="periode" value="{{ opt }}"
+            {% if item and opt in item.periode %}checked{% endif %}/>
+          <span>{{ opt|replace('_',' ') }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Fungsi -->
+      <div class="field-group">
+        <label class="fl">Fungsi Lampau</label>
+        <div class="check-group">
+          {% for opt in options.fungsi %}
+          <label><input type="checkbox" name="fungsi" value="{{ opt }}"
+            {% if item and opt in item.fungsi %}checked{% endif %}/>
+          <span>{{ opt|replace('_',' ') }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Fungsi Kini -->
+      <div class="field-group">
+        <label class="fl">Fungsi Kini</label>
+        <div class="check-group">
+          {% for opt in options.fungsiKini %}
+          <label><input type="checkbox" name="fungsiKini" value="{{ opt }}"
+            {% if item and opt in (item.fungsiKini or []) %}checked{% endif %}/>
+          <span>{{ opt|replace('_',' ') }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Kondisi & Status -->
+      <div class="field-group grid grid-cols-2 gap-4">
+        <div>
+          <label class="fl">Kondisi <span style="font-size:.65rem;font-weight:400;color:#9ca3af">(pilih satu)</span></label>
+          <div class="check-group flex-col">
+            {% for opt in options.kondisi %}
+            <label><input type="radio" name="kondisi" value="{{ opt }}"
+              {% if item and opt in item.kondisi %}checked{% endif %}/>
+            <span>{{ opt|replace('_',' ') }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+        <div>
+          <label class="fl">Bahan</label>
+          <div class="check-group flex-col">
+            {% for opt in options.bahan %}
+            <label><input type="checkbox" name="bahan" value="{{ opt }}"
+              {% if item and opt in item.bahan %}checked{% endif %}/>
+            <span>{{ opt|replace('_',' ') }}</span></label>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Lokasi -->
+      <div class="section-head">Lokasi</div>
+      <div class="field-group grid grid-cols-2 gap-4">
+        <div>
+          <label class="fl">Alamat</label>
+          <input name="alamat" class="inp" required placeholder="Jalan/Nama Lokasi (wajib)"
+                 value="{{ item.alamat if item and item.alamat else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Kabupaten / Kota</label>
+          <select name="kabupaten" class="inp">
+            <option value="" disabled>— Pilih Kabupaten/Kota (wajib) —</option>
+            {% set kab_list = ['Badung','Bangli','Buleleng','Denpasar','Gianyar','Jembrana','Karangasem','Klungkung','Tabanan'] %}
+            {% for k in kab_list %}
+            <option value="{{ k }}" {% if item and item.kabupaten == k %}selected{% endif %}>{{ k }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="fl">Latitude</label>
+          <input name="lat" class="inp" type="number" step="0.000001" placeholder="-8.xxxxx"
+                 value="{{ item.lat if item and item.lat else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Longitude</label>
+          <input name="lon" class="inp" type="number" step="0.000001" placeholder="115.xxxxx"
+                 value="{{ item.lon if item and item.lon else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Elevasi (m)</label>
+          <input name="elevasi" class="inp" type="number" placeholder="mdpl"
+                 value="{{ item.elevasi if item and item.elevasi else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Luas (m²)</label>
+          <input name="luas" class="inp" type="number" placeholder="m²"
+                 value="{{ item.luas if item and item.luas else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Panjang (m)</label>
+          <input name="panjang" class="inp" type="number" step="0.01" placeholder="m"
+                 value="{{ item.panjang if item and item.panjang else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Lebar (m)</label>
+          <input name="lebar" class="inp" type="number" step="0.01" placeholder="m"
+                 value="{{ item.lebar if item and item.lebar else '' }}"/>
+        </div>
+        <div>
+          <label class="fl">Tinggi (m)</label>
+          <input name="tinggi" class="inp" type="number" step="0.01" placeholder="m"
+                 value="{{ item.tinggi if item and item.tinggi else '' }}"/>
+        </div>
+      </div>
+
+      <!-- Pihak -->
+      <div class="section-head">Pihak Terkait</div>
+      <div class="field-group grid grid-cols-3 gap-4">
+        {% for field, label in [('dibangunOleh','Dibangun Oleh'),('dimilikiOleh','Dimiliki Oleh'),('dikelolaOleh','Dikelola Oleh')] %}
+        <div>
+          <label class="fl">{{ label }}</label>
+          <select name="{{ field }}" class="inp" multiple size="4">
+            {% for opt in options.pihak %}
+            <option value="{{ opt }}"
+              {% if item and opt in (item.get('_'+field+'_ids') or []) %}selected{% endif %}>
+              {{ opt|replace('_',' ') }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Merupakan Bagian Dari -->
+      <div class="field-group">
+        <label class="fl">Merupakan Bagian Dari <span style="font-size:.65rem;font-weight:400;color:#9ca3af">(pilih satu)</span></label>
+        <div style="max-height:220px;overflow-y:auto;border:1.5px solid #c8c9e8;border-radius:8px;padding:8px 12px;background:#fafafe">
+          <label style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:.84rem">
+            <input type="radio" name="bagianDari" value=""
+              {% if not item or not item.get('_bagianDari_ids') %}checked{% endif %}/>
+            <span>Tidak ada</span>
+          </label>
+          {% for obj in all_items %}
+          {% if not item or obj.id != item.id %}
+          <label style="display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:.84rem">
+            <input type="radio" name="bagianDari" value="{{ obj.id }}"
+              {% if item and obj.id in (item.get('_bagianDari_ids') or []) %}checked{% endif %}/>
+            <span>{{ obj.nama }}{% if obj.kategori %} <span style="font-size:.68rem;color:#9ca3af">({{ obj.kategori|join(', ') }})</span>{% endif %}</span>
+          </label>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Status Pelestarian -->
+      <div class="field-group">
+        <label class="fl">Status Pelestarian <span style="font-size:.65rem;font-weight:400;color:#9ca3af">(pilih satu)</span></label>
+        <div class="check-group">
+          {% for opt in options.status %}
+          <label><input type="radio" name="status" value="{{ opt }}"
+            {% if item and opt in item.status %}checked{% endif %}/>
+          <span>{{ opt|replace('_',' ') }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Foto -->
+      <div class="section-head">Foto Peninggalan</div>
+      <div class="field-group">
+        {% if action == 'edit' %}
+        <label class="fl mb-2">Foto Tersimpan</label>
+        <div id="existing-photos" class="flex flex-wrap gap-3 mb-4"></div>
+        <script>
+        const _IND_ID = {{ item.id | tojson }};
+        async function loadPhotos(){
+          const div=document.getElementById('existing-photos');
+          const d=await fetch('/api/peninggalan/'+encodeURIComponent(_IND_ID)).then(r=>r.json());
+          const sources=d.image_sources||{};
+          if(!(d.heritage_images||[]).length){
+            div.innerHTML='<p style="font-size:.75rem;color:#5a5f88">Belum ada foto.</p>';return;
+          }
+          div.innerHTML='';
+          d.heritage_images.forEach(url=>{
+            const fname=url.split('/').pop();
+            const src=sources[url]||'';
+            const wrap=document.createElement('div');
+            wrap.style.cssText='display:flex;flex-direction:column;gap:4px;width:100px';
+            wrap.innerHTML=`<div style="position:relative" class="group">
+              <img src="${url}" class="photo-thumb" loading="lazy" style="width:100px;height:72px"/>
+              <button type="button" onclick="hapusFoto('${fname}',this.closest('div').parentElement)"
+                style="position:absolute;top:3px;right:3px;background:#dc2626;color:white;font-size:.65rem;width:18px;height:18px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.3)"
+                title="Hapus foto">✕</button>
+            </div>
+            <div style="font-size:.62rem;color:#5a5f88;word-break:break-all">${src||'<em>—</em>'}</div>`;
+            div.appendChild(wrap);
+          });
+        }
+        async function hapusFoto(fname, el){
+          const r=await Swal.fire({icon:'warning',title:'Hapus Foto?',text:fname,
+            showCancelButton:true,confirmButtonColor:'#dc2626',cancelButtonColor:'#6b7280',
+            confirmButtonText:'Hapus',cancelButtonText:'Batal'});
+          if(!r.isConfirmed)return;
+          const res=await fetch('/api/heritage/'+encodeURIComponent(_IND_ID)+'/hapus-foto',{
+            method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({filename:fname})});
+          const j=await res.json();
+          if(j.ok){el.remove();Swal.fire({icon:'success',title:'Foto dihapus',timer:1500,showConfirmButton:false});}
+          else Swal.fire({icon:'error',title:'Gagal',text:j.error||'Unknown error',confirmButtonColor:'#262FB4'});
+        }
+        loadPhotos();
+        </script>
+        {% endif %}
+
+        <label class="fl mt-3">{{ 'Tambah Foto Baru' if action=='edit' else 'Upload Foto' }} (maks. 5 total)</label>
+        <p class="text-xs text-muted mb-2">Pilih file lalu isi sumber untuk setiap foto.</p>
+        <div id="foto-upload-rows">
+          <div class="foto-row" style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+            <input type="file" name="foto" accept=".jpg,.jpeg,.png"
+                   class="text-xs text-muted flex-1 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-blue file:text-white file:text-xs hover:file:opacity-90"
+                   onchange="addFotoRow(this)"/>
+            <input type="text" name="foto_source_0" placeholder="Sumber foto (misal: BPCB Bali, 2019)"
+                   class="inp" style="width:220px;font-size:.78rem"/>
+            <button type="button" onclick="removeFotoRow(this)" title="Hapus baris"
+                    style="flex-shrink:0;background:#dc2626;color:white;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center;opacity:.7"
+                    onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=.7">✕</button>
+          </div>
+        </div>
+        <p class="text-xs text-muted mt-1">Format: JPG, PNG · Disimpan di <code>static/images/heritage/{{ item.id if item else '[id]' }}/</code></p>
+      </div>
+      <script>
+      let _fotoCount=1;
+      function addFotoRow(el){
+        if(_fotoCount>=5)return;
+        const container=document.getElementById('foto-upload-rows');
+        const div=document.createElement('div');
+        div.className='foto-row';
+        div.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:6px';
+        div.innerHTML=`<input type="file" name="foto" accept=".jpg,.jpeg,.png"
+          class="text-xs text-muted flex-1 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-blue file:text-white file:text-xs hover:file:opacity-90"
+          onchange="addFotoRow(this)"/>
+          <input type="text" name="foto_source_${_fotoCount}" placeholder="Sumber foto"
+            class="inp" style="width:220px;font-size:.78rem"/>
+          <button type="button" onclick="removeFotoRow(this)" title="Hapus baris"
+            style="flex-shrink:0;background:#dc2626;color:white;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem;display:flex;align-items:center;justify-content:center;opacity:.7"
+            onmouseenter="this.style.opacity=1" onmouseleave="this.style.opacity=.7">✕</button>`;
+        container.appendChild(div);
+        _fotoCount++;
+      }
+      function removeFotoRow(btn){
+        const row=btn.closest('.foto-row');
+        if(!row)return;
+        const rows=document.querySelectorAll('#foto-upload-rows .foto-row');
+        if(rows.length<=1){
+          // Clear the file input instead of removing the last row
+          row.querySelector('input[type="file"]').value='';
+          row.querySelector('input[type="text"]').value='';
+          return;
+        }
+        row.remove();
+      }
+      </script>
+
+      <!-- Submit -->
+      <div class="px-5 py-4 bg-parchment border-t border-border flex gap-3" id="submit-bar">
+        <button type="button" id="btn-submit" onclick="doSubmit()"
+                class="bg-blue text-white font-semibold text-sm px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2">
+          <span id="btn-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+          {{ 'Simpan ke Ontologi' if action=='tambah' else 'Perbarui Ontologi' }}
+        </button>
+        <a href="{{ url_for('admin_ontologi') }}"
+           class="text-sm px-4 py-2.5 rounded-lg border border-border text-muted hover:border-blue hover:text-blue transition-colors">
+          Batal
+        </a>
+      </div>
+
+    </form>
+    <script>
+    async function doSubmit(){
+      const btn=document.getElementById('btn-submit');
+      const sp=document.getElementById('btn-spinner');
+      btn.disabled=true; sp.classList.remove('hidden');
+      const form=btn.closest('.max-w-2xl').querySelector('form');
+      const fd=new FormData(form);
+      try{
+        const r=await fetch(form.action||window.location.pathname,{method:'POST',body:fd});
+        if(r.ok||r.redirected){
+          await Swal.fire({
+            icon:'success',
+            title:'{{ "Berhasil Ditambahkan" if action=="tambah" else "Berhasil Diperbarui" }}',
+            html:'<span style="font-size:.88rem;color:#5a5f88">Perubahan telah disimpan ke ontologi.</span>',
+            confirmButtonColor:'#262FB4',confirmButtonText:'Kembali ke Daftar',
+            timer:4000,timerProgressBar:true,
+          });
+          window.location.href="{{ url_for('admin_ontologi') }}";
+        } else {
+          const txt=await r.text();
+          throw new Error('Server error '+r.status+': '+txt.substring(0,120));
+        }
+      } catch(e){
+        Swal.fire({icon:'error',title:'Gagal Menyimpan',text:String(e),confirmButtonColor:'#262FB4'});
+      } finally {
+        btn.disabled=false; sp.classList.add('hidden');
+      }
+    }
+    </script>
+  </div>
+</div>
+{% endblock %}
